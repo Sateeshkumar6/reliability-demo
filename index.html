@@ -1,0 +1,1086 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script src="demo.js"></script>
+<title>Sales Deliverables Tracking | Reliability Workspace</title>
+<style>
+:root{color-scheme:light;--ink:#142839;--muted:#526879;--navy:#102c3c;--line:#dce5eb;--teal:#08665d;--red:#a02335;--tint:#fff4f3;--paper:#f2f6f8;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.45 "Segoe UI",Arial,sans-serif}button,input,select{font:inherit}button,select{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #459eaf;outline-offset:2px}button:disabled{cursor:default;opacity:.5}
+.wrap{width:min(1500px,calc(100% - 64px));margin:auto}.top{background:var(--navy);color:white;border-bottom:4px solid #287d76;padding:32px 0 30px}.top .wrap,.heading,.actions,.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.source{font-size:.875rem;color:#b7d9de;font-weight:650;letter-spacing:.04em}h1{font-size:clamp(1.8rem,4vw,2.55rem);margin:4px 0 7px;letter-spacing:-.035em;line-height:1.1}.top p{color:#d4e3eb;margin:0}.btn{background:white;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 13px;font-size:.9rem;font-weight:650;min-height:40px}.btn:hover:enabled{background:#eaf3f5}.primary{background:#0b7468;color:white;border-color:#25867d}.primary:hover:enabled{background:#085e54}.top .secondary{background:transparent;color:white;border-color:#5b7686}.top .secondary:hover{background:#234555}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+main{padding:20px 0 34px}.notice{background:#e7f2f3;border:1px solid #cbdfe3;color:#284e58;border-radius:9px;padding:10px 14px;font-size:.875rem;margin:0 0 15px;overflow-wrap:anywhere}.notice.sample{background:#fff3d8;color:#74470d;border-color:#efd3a1}.notice.error{background:var(--tint);color:var(--red);border-color:#efc8cb}.panel,.metric{background:white;border:1px solid var(--line);border-radius:12px}.panel{padding:17px}.filters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px 13px;margin-bottom:16px}.filters .heading{grid-column:1/-1}h2{font-size:1.08rem;margin:0;letter-spacing:-.01em}.field{display:grid;gap:4px;align-content:start;min-width:0;font-size:.875rem;font-weight:600}.wide{grid-column:span 2}.field input,.field select{background:white;border:1px solid #bdcbd6;border-radius:7px;padding:7px 9px;min-width:0;width:100%;min-height:39px;color:var(--ink);font-weight:400}.field select{appearance:none;padding-right:26px;background:linear-gradient(45deg,transparent 50%,#4c6879 50%) right 13px center/5px 5px no-repeat,linear-gradient(135deg,#4c6879 50%,transparent 50%) right 8px center/5px 5px no-repeat}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:16px}.metric{padding:13px 16px;border-top:3px solid #75a1aa}.metric.alert{background:#fff9f8;border-top-color:#bd4350}.metric label{font-size:.9rem;color:var(--muted);font-weight:650}.metric strong{display:block;font-size:2rem;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.metric.alert strong{color:var(--red)}.metric small,.sub{color:var(--muted);font-size:.84rem}.boards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}.plot{margin:11px 0 0;display:grid;gap:6px}.barrow{display:grid;grid-template-columns:minmax(75px,28%) 1fr 32px;gap:9px;align-items:center;text-align:left;width:100%;border:1px solid transparent;background:white;color:var(--ink);padding:4px;border-radius:6px;font-size:.875rem}.barrow:hover:enabled,.barrow[aria-pressed=true]{background:#eef5f6;border-color:#c1d7d9}.barrow:disabled{opacity:1;color:var(--muted)}.track{height:9px;border-radius:5px;background:#edf2f5;overflow:hidden}.fill{display:block;height:100%;background:#b64753;border-radius:5px}.boards article+article .fill{background:#318378}.barrow strong{text-align:right}.empty{color:var(--muted);text-align:center;padding:26px 10px}
+.register .heading{margin-bottom:10px}.table-wrap{overflow:auto;max-height:575px;border:1px solid var(--line);border-radius:8px}table{width:100%;border-collapse:separate;border-spacing:0;font-size:.875rem}th,td{padding:10px 11px;text-align:left;border-bottom:1px solid #e4ebef}th{background:#eaf0f4;position:sticky;top:0;z-index:1;white-space:nowrap}td{vertical-align:top}td:first-child{border-left:3px solid transparent}td:nth-child(5),td:nth-child(6),td:nth-child(7){white-space:nowrap}tr:last-child td{border-bottom:0}tr.overdue td{background:var(--tint);border-bottom-color:#f1dbde}tr.overdue td:first-child{border-left-color:#c35460}.num{text-align:right;font-variant-numeric:tabular-nums}.tag{display:inline-block;padding:3px 8px;background:#eaf1f4;border-radius:5px;color:#395265;font-weight:650;white-space:nowrap}.overdue .tag{background:#f9dfe1;color:var(--red)}.due .tag{background:#ffefce;color:#75480d}.upcoming .tag{background:#e1f2eb;color:#185c4d}summary{cursor:pointer;font-weight:700;color:#145e67;white-space:nowrap}details dl{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;margin:9px 0 0;min-width:205px;font-size:.82rem}dt{color:var(--muted)}dd{margin:0}.pager{margin-top:11px}.foot{margin:12px 0 0;color:var(--muted);font-size:.84rem}
+@media(max-width:950px){.wrap{width:calc(100% - 36px)}.filters{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:640px){.wrap{width:calc(100% - 24px)}.top{padding:23px 0}.filters,.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.boards{grid-template-columns:1fr}.panel{padding:12px}}
+
+.tabs{display:flex;gap:4px;overflow:auto;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.tabs button{white-space:nowrap;border:0;border-radius:7px 7px 0 0;background:transparent;color:var(--muted);padding:9px 13px;font-weight:650;border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{color:var(--teal);border-color:var(--teal);background:#e7f2ef}
+.bom-table td:nth-child(5),.bom-table td:nth-child(6),.bom-table td:nth-child(7){white-space:normal}
+.bom-table td:nth-child(1),.bom-table td:nth-child(2),.bom-table td:nth-child(3),.bom-table td:nth-child(4){white-space:nowrap}
+.bom-table td:last-child{min-width:220px;overflow-wrap:anywhere}
+
+.bom-state{display:inline-block;padding:3px 8px;border-radius:5px;font-weight:650}
+.bom-state.available{background:#e1f2eb;color:#185c4d}
+.bom-state.unavailable{background:#fff4f3;color:#a02335}
+.bom-state.raised{background:#e7f2f3;color:#284e58}
+.production-activity{border-left:2px solid #a6c8cd;padding-left:9px;margin-top:8px}
+.production-activity + .production-activity{margin-top:12px}
+.cum-table td:nth-child(2){min-width:170px}
+.cum-table th{white-space:normal;vertical-align:bottom}
+.cum-table th.num{min-width:100px}
+.cum-table td:nth-child(n+3){white-space:nowrap}
+.cum-table td:nth-child(5){white-space:normal;min-width:110px}
+.so-list .list-head{display:block;margin-top:8px}
+.filters .field{align-content:end}
+.multi{position:relative}
+.multi-button{display:block;width:100%;min-height:39px;text-align:left;border:1px solid #bdcbd6;border-radius:7px;padding:7px 26px 7px 9px;color:var(--ink);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:linear-gradient(45deg,transparent 50%,#4c6879 50%) right 13px center/5px 5px no-repeat,linear-gradient(135deg,#4c6879 50%,transparent 50%) right 8px center/5px 5px no-repeat,white}
+.multi-button[aria-expanded=true]{border-color:#459eaf}
+.multi-button.chosen{border-color:#287d76;background-color:#eef7f5;font-weight:650}
+.multi-panel{position:absolute;z-index:20;top:100%;left:0;margin-top:4px;width:max(100%,340px);max-width:calc(100vw - 40px);background:white;border:1px solid #bdcbd6;border-radius:8px;box-shadow:0 12px 30px rgba(16,44,60,.18);padding:8px}
+.multi-actions{display:flex;justify-content:space-between;gap:8px;margin:5px 0}
+.multi-actions button{border:0;background:none;color:var(--teal);font-weight:650;padding:4px 2px;font-size:.84rem}
+.multi-list{max-height:270px;overflow:auto;display:grid;gap:1px}
+.multi-list label{display:flex;gap:8px;align-items:flex-start;padding:5px 6px;border-radius:5px;font-weight:400;font-size:.875rem;cursor:pointer}
+.multi-list label:hover{background:#eef5f6}
+.field .multi-list input{width:auto;min-height:0;padding:0;margin:3px 0 0;flex:none}
+.multi-empty{color:var(--muted);padding:6px;margin:0;font-size:.84rem}
+.cum-table .short{color:var(--red)}
+.so-list{max-height:190px;overflow:auto;margin-top:6px;font-size:.82rem;min-width:230px;max-width:320px;padding-right:8px}
+
+.workspace-layout{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.workspace-sidebar{
+ --reliability-blue:#085080;
+ --reliability-cyan:#60b8e8;
+ --reliability-green:#40b860;
+ position:sticky;top:0;align-self:start;min-height:100vh;padding:24px 16px;
+ color:#fff;background:linear-gradient(160deg,#082d49 0%,#0a3e62 55%,var(--reliability-blue) 100%);
+ border-right:1px solid #0b476c;
+}
+.workspace-brand{display:grid;gap:14px;margin-bottom:18px;padding-bottom:19px;border-bottom:1px solid #ffffff29}
+.workspace-logo{
+ padding:13px 10px 12px;background:#fff;border:1px solid #d5e9f4;border-radius:10px;
+ box-shadow:0 3px 12px #061f3a35;
+}
+.workspace-logo img{display:block;width:100%;height:auto}
+.workspace-name{padding-inline:4px;font-size:1.12rem;font-weight:750;letter-spacing:-.018em;line-height:1.25}
+.workspace-report{
+ display:block;padding:11px 12px;color:#fff;text-decoration:none;background:#ffffff12;
+ border:1px solid #ffffff2d;border-inline-start:4px solid var(--reliability-green);
+ border-radius:8px;font-size:.93rem;font-weight:650;line-height:1.3;
+}
+.workspace-nav{display:grid;gap:8px}
+.workspace-report:not([aria-current]){background:transparent;border-inline-start-color:#ffffff40;font-weight:600;color:#dcebf3}
+.workspace-report:hover{background:#ffffff24;border-top-color:#ffffff55;border-right-color:#ffffff55;border-bottom-color:#ffffff55}
+.workspace-report:focus-visible{outline:2px solid var(--reliability-cyan);outline-offset:3px}
+.workspace-user{display:grid;gap:7px;margin-top:18px;padding:13px 4px 0;border-top:1px solid #ffffff29;font-size:.84rem;color:#cfe2ec}
+.workspace-user b{color:#fff}
+.workspace-user a,.workspace-user button{justify-self:start;color:#fff;background:#ffffff14;border:1px solid #ffffff40;border-radius:6px;padding:5px 10px;font:inherit;font-weight:650;text-decoration:none;cursor:pointer}
+.workspace-user a:hover,.workspace-user button:hover{background:#ffffff26}
+.workspace-content{min-width:0}
+.workspace-content .wrap{width:min(100% - 32px,1460px)}
+.workspace-content .top{background:#fff;color:#17333e;border-bottom:1px solid #dce7ea;padding:22px 0 18px}
+.workspace-content .top p{color:#516871}
+.workspace-content .source{color:#416871}
+@media(max-width:760px){
+ .workspace-layout{grid-template-columns:minmax(0,1fr)}
+ .workspace-sidebar{position:static;min-height:auto;padding:12px 16px;border-right:0;border-bottom:1px solid #0b476c}
+ .workspace-brand{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;margin-bottom:10px;padding-bottom:0;border:0}
+ .workspace-logo{width:min(158px,100%);padding:8px;border-radius:7px}
+ .workspace-name{padding-inline:0;font-size:1rem}
+ .workspace-nav{display:flex;flex-wrap:wrap}
+ .workspace-user{display:flex;flex-wrap:wrap;align-items:center;margin-top:10px;padding-top:9px}
+ .workspace-report{display:inline-block;padding:7px 10px}
+ .workspace-content .top{padding:15px 0}
+}
+</style>
+</head>
+<body>
+<div class="workspace-layout">
+<aside class="workspace-sidebar">
+<div class="workspace-brand">
+<div class="workspace-logo"><img src="reliability-logo.webp" alt="Reliability" width="1975" height="340"></div>
+<div class="workspace-name">Reliability Workspace</div>
+</div>
+<nav class="workspace-nav" aria-label="Workspace reports">
+<a class="workspace-report" href="index.html" aria-current="page">Sales Deliverables Tracking</a>
+<a class="workspace-report" href="purchase-requests.html">Purchase Request Tracking</a>
+</nav>
+<div class="workspace-user" id="workspaceUser" aria-live="polite"></div>
+</aside>
+<div class="workspace-content" id="sales-deliverables">
+<header class="top"><div class="wrap">
+<div><div class="source">SAP Business One</div><h1>Sales Deliverables Tracking</h1><p>Track pending deliveries and prioritise overdue order lines.</p></div>
+
+</div></header>
+<main class="wrap">
+<p class="notice" id="notice" role="status">Waiting for automatic SAP sync.</p>
+<p class="sub" id="syncStatus" role="status">Checking the local sync service…</p>
+<form class="panel filters" id="reportDates" aria-labelledby="reportTitle">
+<div class="heading"><h2 id="reportTitle">Sales Order date range</h2></div>
+<label class="field">From<input type="date" id="from" required></label>
+<label class="field">To<input type="date" id="to" required></label>
+<div class="actions"><button class="btn primary" id="load" type="submit">Load date range</button><button class="btn" id="autoRange" type="button" hidden>Return to auto sync</button></div>
+</form>
+<section class="panel filters" aria-labelledby="filtersTitle">
+<div class="heading"><h2 id="filtersTitle">Filters</h2><button class="btn" id="reset">Clear filters</button></div>
+<div class="field multi" id="branch"><span id="branchLabel">Branch</span><button type="button" class="multi-button" aria-haspopup="true" aria-expanded="false" aria-controls="branchPanel" aria-labelledby="branchLabel branchValue"><span id="branchValue"></span></button><div class="multi-panel" id="branchPanel" role="group" aria-labelledby="branchLabel" hidden><input type="search" class="multi-search" placeholder="Find branch" aria-label="Find branch"><div class="multi-actions"><button type="button" data-action="all">Select shown</button><button type="button" data-action="clear">Clear</button></div><div class="multi-list"></div></div></div>
+<label class="field">Customer group<select id="customerGroup"></select></label>
+<div class="field multi" id="customer"><span id="customerLabel">Customer</span><button type="button" class="multi-button" aria-haspopup="true" aria-expanded="false" aria-controls="customerPanel" aria-labelledby="customerLabel customerValue"><span id="customerValue"></span></button><div class="multi-panel" id="customerPanel" role="group" aria-labelledby="customerLabel" hidden><input type="search" class="multi-search" placeholder="Find customer code or name" aria-label="Find customer code or name"><div class="multi-actions"><button type="button" data-action="all">Select shown</button><button type="button" data-action="clear">Clear</button></div><div class="multi-list"></div></div></div>
+<label class="field"><span id="topLabel">Top customers (last FY)</span><select id="top"><option value="">All customers</option><option value="5">Top 5</option><option value="10">Top 10</option><option value="25">Top 25</option><option value="50">Top 50</option><option value="100">Top 100</option></select></label>
+<label class="field">Sales responsible<select id="sales"></select></label>
+<label class="field">PPIC responsible<select id="ppic"></select></label>
+<label class="field">Product type<select id="type"></select></label>
+<label class="field">Line status<select id="line"><option value="">All lines</option><option>Open</option><option>Closed</option></select></label>
+<label class="field">Delivery status<select id="delivery"><option value="">All statuses</option><option>Overdue</option><option>Due today</option><option>Upcoming</option><option>No due date</option><option>No pending qty</option><option>Closed</option></select></label>
+<label class="field">Overdue aging<select id="age"><option value="">All aging bands</option></select></label>
+<label class="field wide">Search orders<input type="search" id="search" placeholder="SO number, customer PO, item or description"></label>
+</section>
+<section class="metrics" aria-label="Order summary">
+<div class="metric"><label>Open sales orders</label><strong id="openOrders">—</strong><small>Distinct orders with open lines</small></div>
+<div class="metric alert"><label>Overdue sales orders</label><strong id="overdueOrders">—</strong><small>Distinct orders with overdue lines</small></div>
+<div class="metric alert"><label>Overdue lines</label><strong id="overdueLines">—</strong><small>Open balance past the SO due date</small></div>
+<div class="metric"><label>Due in 7 days</label><strong id="weekOrders">—</strong><small>Distinct orders due today through day 7</small></div>
+</section>
+<section class="boards" aria-label="Overdue breakdown">
+<article class="panel"><h2>Overdue lines by age</h2><div class="sub">Days past promised delivery</div><div class="plot" id="agingChart"></div></article>
+<article class="panel"><h2>Overdue orders by branch</h2><div class="sub">Top branches by distinct order count</div><div class="plot" id="branchChart"></div></article>
+</section>
+<div class="tabs" role="tablist" aria-label="Sales order and BOM details">
+<button type="button" id="salesTab" role="tab" aria-controls="salesPanel" aria-selected="true">Sales Order Lines</button>
+<button type="button" id="productionTab" role="tab" aria-controls="bomPanel" aria-selected="false" tabindex="-1">Production Items</button>
+<button type="button" id="purchaseTab" role="tab" aria-controls="bomPanel" aria-selected="false" tabindex="-1">Purchase Items</button>
+<button type="button" id="cumProductionTab" role="tab" aria-controls="cumPanel" aria-selected="false" tabindex="-1">Cumulative Production Items</button>
+<button type="button" id="cumPurchaseTab" role="tab" aria-controls="cumPanel" aria-selected="false" tabindex="-1">Cumulative Purchase Items</button>
+</div>
+<section class="panel register" id="salesPanel" role="tabpanel" aria-labelledby="salesTab">
+<div class="heading"><div><h2 id="registerTitle">Sales order lines</h2><div class="sub" id="rowCount" aria-live="polite"></div></div><div class="actions"><label class="field sr" for="sort">Sort orders</label><select class="btn" id="sort"><option value="priority">Most overdue first</option><option value="earliest">Earliest delivery date</option><option value="newest">Newest sales order</option></select><button class="btn" id="export">Export filtered CSV</button></div></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Sales order</th><th scope="col">Customer / branch</th><th scope="col">Item / type</th><th scope="col">Owner / PPIC</th><th scope="col">SO delivery</th><th scope="col" class="num">Open qty</th><th scope="col">Delivery status</th><th scope="col" class="num">Days overdue</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="pager"><span class="sub" id="pageInfo"></span><div class="actions"><button class="btn" id="prev">Previous</button><button class="btn" id="next">Next</button></div></div>
+<p class="foot">Overdue = open line with positive pending quantity and an SO delivery date before today (IST). Counts reflect the active filters. Line status and pending quantity reflect the last successful load from SAP.</p>
+</section>
+<section class="panel register" id="bomPanel" role="tabpanel" aria-labelledby="productionTab" hidden>
+<div class="heading"><div><h2 id="bomTitle">Production Items</h2><div class="sub" id="bomCount" aria-live="polite"></div></div>
+<div class="actions"><label class="sr" for="bomSearch">Search BOM components</label><input class="btn" type="search" id="bomSearch" placeholder="Find component or parent"><button class="btn" id="bomRetry" hidden>Retry SAP load</button><button class="btn" id="bomExport">Export filtered CSV</button></div></div>
+<div class="table-wrap"><table class="bom-table"><thead><tr>
+<th scope="col">Sales order</th><th scope="col">SO date</th><th scope="col">Sales item</th><th scope="col">BOM level</th><th scope="col">Parent item</th><th scope="col">Component</th><th scope="col" class="num">BOM line qty</th><th scope="col" class="num" id="bomQuantityLabel">Required for SO line</th><th scope="col" class="num">STORESWH in stock</th><th scope="col" id="bomStatusLabel">Availability</th>
+</tr></thead><tbody id="bomRows"></tbody></table></div>
+<div class="pager"><span class="sub" id="bomPageInfo"></span><div class="actions"><button class="btn" id="bomPrev">Previous</button><button class="btn" id="bomNext">Next</button></div></div>
+<p class="foot">Quantities use the current BOM master. Required for SO line uses the rolled-up BOM quantity × ordered sales quantity. Availability compares STORESWH stock with the total required for the same item on that sales order. Fixed additional quantities are shown separately. A linked PR or production order takes precedence over stock availability. STORESWH stock is current on-hand inventory, shared wherever the same component appears.</p>
+</section>
+<section class="panel register" id="cumPanel" role="tabpanel" aria-labelledby="cumProductionTab" hidden>
+<div class="heading"><div><h2 id="cumTitle">Cumulative Production Items</h2><div class="sub" id="cumCount" aria-live="polite"></div></div>
+<div class="actions"><label class="sr" for="cumSearch">Search items</label><input class="btn" type="search" id="cumSearch" placeholder="Find item code or description"><button class="btn" id="cumExport">Export filtered CSV</button></div></div>
+<div class="table-wrap"><table class="cum-table"><thead><tr>
+<th scope="col">Item code</th><th scope="col">Description</th><th scope="col" class="num">Open SO required qty</th><th scope="col" class="num">Available store stock</th><th scope="col" class="num">Open orders &amp; PRs</th><th scope="col" class="num">Required qty<br><span class="sub">without open documents</span></th><th scope="col" class="num">Required qty<br><span class="sub">after open orders &amp; PRs</span></th>
+</tr></thead><tbody id="cumRows"></tbody></table></div>
+<div class="pager"><span class="sub" id="cumPageInfo"></span><div class="actions"><button class="btn" id="cumPrev">Previous</button><button class="btn" id="cumNext">Next</button></div></div>
+<p class="foot">Covers every open sales order line in SAP, whatever its SO date (not only the date range above), and follows the filters above. Open SO required qty = undelivered SO quantity × rolled-up BOM quantity, added up across all open lines. Available store stock = STORESWH on-hand stock. Open orders &amp; PRs = what is still to come in for the item: planned or released production orders (planned qty − completed − rejected; SERVICE warehouse orders left out), open purchase request lines and open purchase order lines, in inventory units, for any warehouse and whatever the Make/Buy setting. Like stock, they count in full whatever filters are set. Required qty without open documents = Open SO required qty − available store stock. Required qty after open orders &amp; PRs also subtracts the open orders and PRs. Neither goes below zero. Quantities are gross: stock or open orders of a sub-assembly do not reduce its own components' requirement, and fixed additional BOM quantities are not included. Refreshed with every automatic sync. Open an item code to see the sales orders that need it and its open orders and PRs.</p>
+</section>
+</main>
+</div>
+</div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const dayMs = 86400000;
+const sapDateFormat = new Intl.DateTimeFormat('en-GB', {
+ timeZone:'Asia/Kolkata', year:'numeric', month:'2-digit', day:'2-digit'
+});
+function sapCalendarDate(value) {
+ const parts = Object.fromEntries(sapDateFormat.formatToParts(value).map(({type,value}) => [type,value]));
+ return [parts.year,parts.month,parts.day].join('-');
+}
+let today = sapCalendarDate(new Date());
+const toDay = value => Date.parse(value + 'T00:00:00Z') / dayMs;
+let todayDay = toDay(today);
+const fmtDate = new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'});
+const fmtNum = new Intl.NumberFormat('en-IN',{maximumFractionDigits:6});
+const showDate = value => value ? fmtDate.format(new Date(toDay(value)*dayMs)) : '—';
+const showNum = value => value === null ? '—' : fmtNum.format(value);
+const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[character]);
+const bands = [['1–7 days',7],['8–15 days',15],['16–30 days',30],['31–60 days',60],['61+ days',Infinity]];
+const dimensions = {branch:'All branches',customerGroup:'All customer groups',customer:'All customers',sales:'All sales owners',ppic:'All PPIC owners',type:'All product types'};
+const multiNames = {branch:'branches',customer:'customers'};
+const singleDimensions = Object.keys(dimensions).filter(id => !(id in multiNames));
+const controls = [...singleDimensions,'top','line','delivery','age','search','sort'];
+const columns = [
+ ['ppic','PPIC Responsible'],['sales','Sales Resposible','Sales Responsible'],['order','Sales Order NO','SO No'],
+ ['orderDate','Sales Order Date','SO Date'],['prodDate','Sent To Prod Date'],['branch','Branch'],
+ ['customerCode','Customer Code'],['customerName','Customer Name'],['customerGroup','Customer Group'],['po','Cust PoNo'],['poDate','Cust PODate'],
+ ['dueDate','SO DeliveryDate','SO Delivery Date'],['invoiceDelay','Days Delay'],['item','ItemCode','Item Code'],
+ ['description','Dscription','Description'],['type','Type','Product Type'],['qty','SO Qty'],['openQty','SO OpenQty','SO Open Qty'],
+ ['line','LineStatus','Line Status'],['entry','DocEntry'],['lineNum','LineNum'],['invoice','InvoiceDate']
+];
+const critical = ['order','dueDate','openQty','line'];
+const dateKeys = ['orderDate','prodDate','poDate','dueDate','invoice'];
+const pageSize = 25;
+let data = [], matched = [], page = 0, loaded = false;
+let loadedRange = '';
+let loadedDates = null;
+let selectedTab = 'salesTab';
+let bomState = {status:'idle'};
+let visibleBom = [];
+let bomPage = 0;
+let openDemand = null;
+let visibleCumulative = [];
+let cumPage = 0;
+const normalize = value => value.toLowerCase().replace(/[^a-z0-9]/g,'');
+const isPending = row => row.line === 'Open' && row.openQty > 0;
+const orderCount = rows => new Set(rows.map(row => row.entry || row.order)).size;
+
+function parseDate(value) {
+ const raw = value.trim();
+ if (!raw) return '';
+ // The HANA connector serializes SAP dates as timestamps with an explicit offset.
+ if (/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}.*(?:Z|[+-]\d{2}:?\d{2})$/i.test(raw)) {
+  const timestamp = Date.parse(raw.replace(' ','T'));
+  return Number.isFinite(timestamp) ? sapCalendarDate(timestamp) : '';
+ }
+ let match = /^(\d{4})[-/.]?(\d{2})[-/.]?(\d{2})(?:[ T].*)?$/.exec(raw);
+ if (!match) {
+  const local = /^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})(?:[ T].*)?$/.exec(raw);
+  if (local) match = [raw, local[3], local[2].padStart(2,'0'), local[1].padStart(2,'0')];
+ }
+ if (!match) return '';
+ const iso = match.slice(1).join('-');
+ const ms = toDay(iso)*dayMs;
+ return Number.isFinite(ms) && new Date(ms).toISOString().startsWith(iso) ? iso : '';
+}
+function parseNumber(value) {
+ const raw = value.trim();
+ if (!raw) return null;
+ const compact = raw.replace(/[\s\u00A0]/g,'');
+ if (!/^[+-]?(?:\d+(?:\.\d+)?|\d{1,3}(?:,\d{2,3})+,\d{3}(?:\.\d+)?|\d{1,3},\d{3}(?:\.\d+)?|\.\d+)$/.test(compact)) return null;
+ const number = Number(compact.replace(/,/g,''));
+ return Number.isFinite(number) ? number : null;
+}
+function delimited(text, separator) {
+ const result = [];
+ let row = [], value = '', quoted = false;
+ for (let i = 0; i < text.length; i++) {
+  const character = text[i];
+  if (quoted) {
+   if (character === '"' && text[i+1] === '"') { value += '"'; i++; }
+   else if (character === '"') quoted = false;
+   else value += character;
+  } else if (character === '"' && !value) quoted = true;
+  else if (character === separator) { row.push(value); value = ''; }
+  else if (character === '\r' || character === '\n') {
+   row.push(value);
+   if (row.some(cell => cell.trim())) result.push(row);
+   row = []; value = '';
+   if (character === '\r' && text[i+1] === '\n') i++;
+  } else value += character;
+ }
+ if (quoted) throw new Error('The export has an unclosed quoted field.');
+ row.push(value);
+ if (row.some(cell => cell.trim())) result.push(row);
+ return result;
+}
+function convert(text) {
+ const clean = text.replace(/^\uFEFF/,'');
+ const firstLine = clean.trimStart().split(/\r?\n/,1)[0];
+ const separator = ['\t',',',';'].map(symbol => ({symbol,count:delimited(firstLine,symbol)[0]?.length ?? 0})).sort((a,b) => b.count-a.count)[0].symbol;
+ const [header,...records] = delimited(clean,separator);
+ if (!header) throw new Error('The export is empty.');
+ const names = header.map(normalize);
+ const indexes = Object.fromEntries(columns.map(([field,...aliases]) => [field,names.findIndex(name => aliases.some(alias => normalize(alias) === name))]));
+ const missing = columns.filter(([field]) => critical.includes(field) && indexes[field] === -1).map(([,label]) => label);
+ if (missing.length) throw new Error('Missing required columns: ' + missing.join(', ') + '.');
+ const seen = new Set();
+ let duplicates = 0, invalid = 0, unknownDates = 0;
+ const rows = [];
+ for (const record of records) {
+  const raw = Object.fromEntries(columns.map(([field]) => [field,record[indexes[field]]?.trim() ?? '']));
+  const status = raw.line.toLowerCase();
+  raw.line = ['open','o'].includes(status) ? 'Open' : ['closed','c'].includes(status) ? 'Closed' : '';
+  raw.qty = parseNumber(raw.qty);
+  raw.openQty = parseNumber(raw.openQty);
+  if (!raw.order || !raw.line || (raw.line === 'Open' && raw.openQty === null)) { invalid++; continue; }
+  const identity = raw.entry && raw.lineNum !== '' ? raw.entry + '/' + raw.lineNum : '';
+  if (identity && seen.has(identity)) { duplicates++; continue; }
+  if (identity) seen.add(identity);
+  dateKeys.forEach(field => {raw[field] = parseDate(raw[field]);});
+  if (isPending(raw) && !raw.dueDate) unknownDates++;
+  rows.push(prepare(raw));
+ }
+ if (!rows.length && invalid) throw new Error('No usable rows. Check the Sales Order number, LineStatus and SO OpenQty columns.');
+ return {rows,duplicates,invalid,unknownDates};
+}
+function prepare(row) {
+ const days = row.dueDate ? todayDay - toDay(row.dueDate) : null;
+ let delivery = 'Upcoming';
+ if (row.line === 'Closed') delivery = 'Closed';
+ else if (!isPending(row)) delivery = 'No pending qty';
+ else if (days === null) delivery = 'No due date';
+ else if (days > 0) delivery = 'Overdue';
+ else if (days === 0) delivery = 'Due today';
+ return {...row,delivery,days,age:delivery === 'Overdue' ? bands.find(([,max]) => days <= max)[0] : '',
+  branch:row.branch || 'Unassigned', customer:[row.customerCode,row.customerName].filter(Boolean).join(' · ') || 'Unassigned',
+  customerGroup:row.customerGroup || 'Unassigned',
+  sales:row.sales || 'Unassigned',ppic:row.ppic || 'Unassigned',type:row.type || 'Unassigned',
+  search:[row.order,row.po,row.item,row.description,row.customerCode,row.customerName,row.customerGroup].join(' ').toLowerCase()};
+}
+function options(id, first, values) {
+ $(id).replaceChildren(new Option(first,''),...values.map(value => new Option(value,value)));
+}
+function notice(message, style = '') {
+ $('notice').textContent = message;
+ $('notice').className = 'notice ' + style;
+}
+// One Customer filter entry per customer code, named as on its latest sales order: older orders can carry an older spelling.
+function labelCustomers() {
+ const rows = [...data,...(openDemand?.rows ?? [])];
+ const latest = new Map();
+ for (const row of rows) {
+  const seen = latest.get(row.customerCode);
+  if (row.customerCode && (!seen || row.orderDate > seen.orderDate ||
+      (row.orderDate === seen.orderDate && Number(row.entry) > Number(seen.entry)))) latest.set(row.customerCode,row);
+ }
+ for (const row of rows) {
+  if (row.customerCode) row.customer = [row.customerCode,latest.get(row.customerCode).customerName].filter(Boolean).join(' · ');
+ }
+}
+function initialise(rows, description, preserveFilters = false) {
+ data = rows;
+ loaded = true;
+ labelCustomers();
+ for (const [id,label] of Object.entries(dimensions)) {
+  const values = [...new Set([...rows,...(openDemand?.rows ?? [])].map(row => row[id]))].sort((a,b) => a.localeCompare(b));
+  if (id in multiNames) {
+   multiFilters[id].setOptions(values,preserveFilters);
+   continue;
+  }
+  const selected = $(id).value;
+  options(id,label,values);
+  if (preserveFilters && values.includes(selected)) $(id).value = selected;
+ }
+ if (preserveFilters) render();
+ else reset();
+ notice(description + ' · Overdue calculated as of ' + showDate(today) + ' IST.');
+}
+function reset() {
+ for (const id of controls) $(id).value = id === 'sort' ? 'priority' : '';
+ for (const filter of Object.values(multiFilters)) filter.clear();
+ render();
+}
+function barChart(id, entries, isPressed, scale) {
+ if (!entries.length) {
+  $(id).innerHTML = '<p class="empty">' + (loaded ? 'No overdue orders in this view.' : 'Load data from SAP to see this breakdown.') + '</p>';
+  return;
+ }
+ const maximum = Math.max(1,...entries.map(([,count]) => count));
+ $(id).innerHTML = entries.map(([label,count]) => '<button class="barrow" type="button" data-value="' + escape(label) +
+  '" aria-pressed="' + isPressed(label) + '"' + (count ? '' : ' disabled') + '><span>' + escape(label) +
+  '</span><span class="track" aria-hidden="true"><span class="fill" style="width:' + (count/maximum*100) +
+  '%"></span></span><strong>' + fmtNum.format(count) + '</strong><span class="sr"> ' + scale + '</span></button>').join('');
+}
+function filterMatcher() {
+ const values = Object.fromEntries(controls.map(id => [id,$(id).value]));
+ const searchText = values.search.trim().toLowerCase();
+ const selected = [...singleDimensions,'line','delivery','age'];
+ const chosen = Object.entries(multiFilters).map(([id,filter]) => [id,filter.chosen]).filter(([,set]) => set.size);
+ const top = Number(values.top) || 0;
+ return row => (!searchText || row.search.includes(searchText)) &&
+  selected.every(key => !values[key] || row[key] === values[key]) &&
+  chosen.every(([key,set]) => set.has(row[key])) &&
+  (!top || (customerRanks.get(row.customerCode)?.rank ?? Infinity) <= top);
+}
+function render() {
+ page = 0;
+ const sort = $('sort').value;
+ matched = data.filter(filterMatcher());
+ const overdue = matched.filter(row => row.delivery === 'Overdue');
+ const pendingSoon = matched.filter(row => isPending(row) && row.days !== null && row.days >= -7 && row.days <= 0);
+ const summary = {openOrders:orderCount(matched.filter(row => row.line === 'Open')),overdueOrders:orderCount(overdue),
+  overdueLines:overdue.length,weekOrders:orderCount(pendingSoon)};
+ for (const [id,count] of Object.entries(summary)) $(id).textContent = loaded ? fmtNum.format(count) : '—';
+ barChart('agingChart',loaded ? bands.map(([label]) => [label,overdue.filter(row => row.age === label).length]) : [],label => $('age').value === label,'lines');
+ const branches = new Map();
+ for (const row of overdue) {
+  if (!branches.has(row.branch)) branches.set(row.branch,new Set());
+  branches.get(row.branch).add(row.entry || row.order);
+ }
+ const branchCounts = [...branches].map(([branch,orders]) => [branch,orders.size]);
+ branchCounts.sort(([a,x],[b,y]) => y-x || a.localeCompare(b));
+ barChart('branchChart',branchCounts.slice(0,6),label => multiFilters.branch.isOnly(label),'orders');
+ const dueOrder = (a,b) => (a.dueDate || '9999').localeCompare(b.dueDate || '9999');
+ matched.sort((a,b) => {
+  if (sort === 'newest') return b.orderDate.localeCompare(a.orderDate) || dueOrder(a,b);
+  if (sort === 'earliest') return dueOrder(a,b);
+  const rank = ['Overdue','Due today','Upcoming','No due date','No pending qty','Closed'];
+  return rank.indexOf(a.delivery)-rank.indexOf(b.delivery) || dueOrder(a,b);
+ });
+ $('rowCount').textContent = loaded ? fmtNum.format(matched.length) + ' of ' + fmtNum.format(data.length) + ' lines' : 'Awaiting SAP data';
+ $('export').disabled = !matched.length;
+ renderPage();
+ bomPage = 0;
+ cumPage = 0;
+ renderBom();
+}
+function renderPage() {
+ const start = page*pageSize;
+ const visible = matched.slice(start,start+pageSize);
+ $('rows').innerHTML = visible.map(row => {
+  const style = {'Overdue':'overdue','Due today':'due','Upcoming':'upcoming'}[row.delivery] || '';
+  const details = [['SO date',showDate(row.orderDate)],['Sent to production',showDate(row.prodDate)],['Customer code',row.customerCode],
+   ['Customer group',row.customerGroup],['Last FY sales rank',rankText(row.customerCode)],['Customer PO',row.po],['Customer PO date',showDate(row.poDate)],['Ordered qty',showNum(row.qty)],['SAP line status',row.line],
+   ['Last linked invoice',showDate(row.invoice)],['SAP days delay',row.invoiceDelay],['DocEntry',row.entry],['SAP line index',row.lineNum]]
+   .map(([label,value]) => '<dt>'+label+'</dt><dd>'+escape(value || '—')+'</dd>').join('');
+  return '<tr class="'+style+'"><td><details><summary>'+escape(row.order)+'</summary><dl>'+details+'</dl></details></td><td><b>'+
+   escape(row.customerName || row.customerCode || '—')+'</b><br><span class="sub">'+escape(row.branch)+' · '+escape(row.customerGroup)+'</span></td><td><b>'+
+   escape(row.item || '—')+'</b><br><span class="sub">'+escape([row.type,row.description].filter(Boolean).join(' · '))+
+   '</span></td><td>'+escape(row.sales)+'<br><span class="sub">'+escape(row.ppic)+'</span></td><td>'+showDate(row.dueDate)+
+   '</td><td class="num">'+showNum(row.openQty)+'</td><td><span class="tag">'+row.delivery+'</span></td><td class="num">'+
+   (row.delivery === 'Overdue' ? '<b>'+row.days+'</b>' : '—')+'</td></tr>';
+ }).join('') || '<tr><td class="empty" colspan="8">'+ (loaded ? 'No order lines match the current filters.' : 'Select a date range and load data from SAP.') +'</td></tr>';
+ $('pageInfo').textContent = matched.length ? 'Showing '+fmtNum.format(start+1)+'–'+fmtNum.format(start+visible.length)+' of '+fmtNum.format(matched.length) : '';
+ $('prev').disabled = page === 0;
+ $('next').disabled = start+pageSize >= matched.length;
+}
+function csvCell(value) {
+ let safe = String(value ?? '');
+ if (/^[\t\r\n]|^\s*[=+@-]/.test(safe) && !/^[+-]?\d+(?:\.\d+)?$/.test(safe)) safe = "'" + safe;
+ return '"' + safe.replace(/"/g,'""') + '"';
+}
+function download() {
+ const headers = columns.map(([,name]) => name).concat(['Delivery Status','Days Overdue','Overdue Aging',
+  'Last FY Sales Rank'+(rankingInfo ? ' (FY '+rankingInfo.fy+')' : '')]);
+ const records = matched.map(row => columns.map(([key]) => row[key]).concat([row.delivery,row.delivery === 'Overdue' ? row.days : '',row.age,
+  customerRanks.get(row.customerCode)?.rank ?? '']));
+ saveCsv(headers,records,'SAP_Sales_Orders_'+today+'.csv');
+}
+function saveCsv(headers, records, filename) {
+ const blob = new Blob(['\uFEFF',...[headers,...records].map(record => record.map(csvCell).join(',')+'\r\n')],{type:'text/csv;charset=utf-8'});
+ const url = URL.createObjectURL(blob);
+ const anchor = document.createElement('a');
+ anchor.href = url;
+ anchor.download = filename;
+ anchor.click();
+ setTimeout(() => URL.revokeObjectURL(url),1000);
+}
+class MultiFilter {
+ constructor(id, allLabel, plural) {
+  this.root = $(id);
+  this.allLabel = allLabel;
+  this.plural = plural;
+  this.button = this.root.querySelector('.multi-button');
+  this.value = $(id + 'Value');
+  this.panel = this.root.querySelector('.multi-panel');
+  this.search = this.root.querySelector('.multi-search');
+  this.list = this.root.querySelector('.multi-list');
+  this.values = [];
+  this.chosen = new Set();
+  this.onchange = () => {};
+  this.button.onclick = () => this.open(this.panel.hidden);
+  this.search.oninput = () => this.draw();
+  this.list.onchange = event => {
+   const box = event.target;
+   if (box.checked) this.chosen.add(box.value);
+   else this.chosen.delete(box.value);
+   this.changed();
+  };
+  this.root.querySelector('[data-action=all]').onclick = () => {
+   for (const value of this.shown()) this.chosen.add(value);
+   this.draw();
+   this.changed();
+  };
+  this.root.querySelector('[data-action=clear]').onclick = () => {
+   this.chosen.clear();
+   this.draw();
+   this.changed();
+  };
+  this.root.addEventListener('keydown',event => {
+   if (event.key !== 'Escape' || this.panel.hidden) return;
+   this.open(false);
+   this.button.focus();
+  });
+  document.addEventListener('click',event => {
+   if (!this.panel.hidden && !this.root.contains(event.target)) this.open(false);
+  });
+  this.label();
+ }
+ open(show) {
+  this.panel.hidden = !show;
+  this.button.setAttribute('aria-expanded',String(show));
+  if (!show) return;
+  this.search.value = '';
+  this.draw();
+  this.search.focus();
+ }
+ shown() {
+  const text = this.search.value.trim().toLowerCase();
+  return text ? this.values.filter(value => value.toLowerCase().includes(text)) : this.values;
+ }
+ draw() {
+  this.list.innerHTML = this.shown().map(value => '<label><input type="checkbox" value="'+escape(value)+'"'+
+   (this.chosen.has(value) ? ' checked' : '')+'><span>'+escape(value)+'</span></label>').join('') ||
+   '<p class="multi-empty">No matches.</p>';
+ }
+ label() {
+  const count = this.chosen.size;
+  this.value.textContent = !count ? this.allLabel : count === 1 ? [...this.chosen][0] : fmtNum.format(count)+' '+this.plural;
+  this.button.title = [...this.chosen].join('\n');
+  this.button.classList.toggle('chosen',count > 0);
+ }
+ changed() {
+  this.label();
+  this.onchange();
+ }
+ setOptions(values, preserve) {
+  this.values = values;
+  this.chosen = new Set(preserve ? [...this.chosen].filter(value => values.includes(value)) : []);
+  this.label();
+  if (!this.panel.hidden) this.draw();
+ }
+ clear() {
+  this.chosen.clear();
+  this.label();
+  if (!this.panel.hidden) this.draw();
+ }
+ isOnly(value) {
+  return this.chosen.size === 1 && this.chosen.has(value);
+ }
+ only(value) {
+  this.chosen = new Set([value]);
+  this.label();
+ }
+}
+const multiFilters = Object.fromEntries(Object.entries(multiNames).map(([id,plural]) => [id,new MultiFilter(id,dimensions[id],plural)]));
+for (const filter of Object.values(multiFilters)) filter.onchange = render;
+
+// Customer ranking by last financial year's net sales (invoices minus credit notes, before tax), from the sync.
+let customerRanks = new Map();
+let rankingInfo = null;
+const rupees = new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0});
+function applyRanking(ranking) {
+ if (!ranking) return;
+ rankingInfo = ranking;
+ customerRanks = new Map(ranking.customers.map(([code,net],index) => [code,{rank:index+1,net:Number(net)}]));
+ $('topLabel').textContent = 'Top customers (FY '+ranking.fy+')';
+ $('top').title = 'Ranked by net sales from '+showDate(ranking.from)+' to '+showDate(ranking.to)+': A/R invoices minus credit notes, before tax';
+ $('top').disabled = false;
+}
+function rankText(code) {
+ if (!rankingInfo) return '';
+ const rank = customerRanks.get(code);
+ return rank ? '#'+rank.rank+' · '+rupees.format(rank.net)+' net sales in FY '+rankingInfo.fy : 'Not in the top '+customerRanks.size+' for FY '+rankingInfo.fy;
+}
+$('top').disabled = true;
+
+controls.forEach(id => $(id).addEventListener(id === 'search' ? 'input' : 'change',render));
+$('agingChart').addEventListener('click',event => {
+ const button = event.target.closest('button[data-value]');
+ if (!button) return;
+ $('age').value = $('age').value === button.dataset.value ? '' : button.dataset.value;
+ render();
+ $('age').focus();
+});
+$('branchChart').addEventListener('click',event => {
+ const button = event.target.closest('button[data-value]');
+ if (!button) return;
+ const branch = multiFilters.branch;
+ if (branch.isOnly(button.dataset.value)) branch.clear();
+ else branch.only(button.dataset.value);
+ render();
+ branch.button.focus();
+});
+$('reset').onclick = reset;
+$('prev').onclick = () => { page--; renderPage(); };
+$('next').onclick = () => { page++; renderPage(); };
+$('export').onclick = download;
+const bomTabs = {productionTab:'M',purchaseTab:'B'};
+const cumulativeTabs = {cumProductionTab:'M',cumPurchaseTab:'B'};
+const tabIds = ['salesTab',...Object.keys(bomTabs),...Object.keys(cumulativeTabs)];
+const bomNumber = new Intl.NumberFormat('en-IN',{maximumFractionDigits:8});
+
+function activateTab(id) {
+ selectedTab = id;
+ for (const tab of tabIds) {
+  $(tab).setAttribute('aria-selected',String(tab === id));
+  $(tab).tabIndex = tab === id ? 0 : -1;
+ }
+ $('salesPanel').hidden = id !== 'salesTab';
+ $('bomPanel').hidden = !(id in bomTabs);
+ $('cumPanel').hidden = !(id in cumulativeTabs);
+ if (id in cumulativeTabs) {
+  $('cumPanel').setAttribute('aria-labelledby',id);
+  $('cumTitle').textContent = $(id).textContent;
+  $('cumSearch').value = '';
+  cumPage = 0;
+  renderCumulative();
+  return;
+ }
+ if (id === 'salesTab') return;
+ $('bomPanel').setAttribute('aria-labelledby',id);
+ $('bomTitle').textContent = $(id).textContent;
+ $('bomSearch').value = '';
+ bomPage = 0;
+ renderBom();
+ loadBom();
+}
+
+function parseBom(csv, stats) {
+ const [header,...rows] = delimited(csv,',');
+ if (header?.[0] !== 'DocEntry' || header?.[19] !== 'Purchase Documents' ||
+     rows.some(row => row.length !== header.length || !['M','B'].includes(row[10]))) {
+  throw new Error('SAP returned an unexpected BOM report format.');
+ }
+ return {status:'ready',header,rows,...stats};
+}
+
+async function loadBom() {
+ if (!loadedDates || !data.length || !['idle','error'].includes(bomState.status)) return;
+ const state = {status:'loading'};
+ bomState = state;
+ renderBom();
+ try {
+  const response = await fetch('/api/order-bom',{
+   method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',
+   body:JSON.stringify(loadedDates)
+  });
+  if (!response.ok) {
+   const failure = await response.json();
+   throw new Error(failure.error || 'SAP BOM data could not be loaded.');
+  }
+  Object.assign(state, parseBom(await response.text(), {
+   cycles:Number(response.headers.get('X-BOM-Cycles') || 0),
+   unclassified:Number(response.headers.get('X-BOM-Unclassified') || 0),
+  }));
+ } catch (error) {
+  state.status = 'error';
+  state.error = error.message;
+ }
+ if (bomState === state) renderBom();
+}
+
+const productionStatuses = {P:'Planned',R:'Released',L:'Closed'};
+const bomNumberValue = value => value === '' || value == null ? '—' : bomNumber.format(Number(value));
+function componentPlan(rows) {
+ const orderedQty = new Map(data.map(row => [row.entry + '/' + row.lineNum, row.qty]));
+ const totals = new Map();
+ const requirements = new Map();
+ for (const row of rows) {
+  const qty = orderedQty.get(row[0] + '/' + row[1]);
+  const required = qty == null || row[14] === '' ? null : qty * Number(row[14]);
+  const key = row[0] + '/' + row[8];
+  const total = totals.get(key) ?? {quantity:0,incomplete:false};
+  if (required === null) total.incomplete = true;
+  else total.quantity += required;
+  totals.set(key,total);
+  requirements.set(row,{qty,required,key});
+ }
+ for (const [row,detail] of requirements) {
+  const total = totals.get(detail.key);
+  detail.total = total.incomplete ? null : Number(total.quantity.toFixed(8));
+  const make = row[10] === 'M';
+  detail.orders = JSON.parse(row[make ? 18 : 19] || '[]');
+  const raised = make ? detail.orders.length > 0 : detail.orders.some(order => order.Kind === 'PR');
+  const enough = detail.total !== null && (Number(row[16]) || 0) + 1e-8 >= detail.total;
+  detail.status = raised ? (make ? 'Production order raised' : 'PR Raised') : enough ? 'Available' : 'Not available';
+  detail.style = raised ? 'raised' : enough ? 'available' : 'unavailable';
+ }
+ return requirements;
+}
+function productionActivity(orders) {
+ return orders.map(order => {
+  const details = [
+   ['Status',productionStatuses[order.Status] || order.Status],
+   ['Order date',showDate(parseDate(order.PostDate || ''))],
+   ['Start date',showDate(parseDate(order.StartDate || ''))],
+   ['Due date',showDate(parseDate(order.DueDate || ''))],
+   ['Closed date',showDate(parseDate(order.CloseDate || ''))],
+   ['Planned qty',bomNumberValue(order.Planned)],['Completed qty',bomNumberValue(order.Completed)],
+   ['Rejected qty',bomNumberValue(order.Rejected)],['Warehouse',order.Warehouse || '—']
+  ];
+  return '<div class="production-activity"><b>Production order '+escape(order.Order)+'</b><dl>'+
+   details.map(([label,value]) => '<dt>'+label+'</dt><dd>'+escape(value)+'</dd>').join('')+'</dl></div>';
+ }).join('');
+}
+function purchaseActivity(documents) {
+ const labels = {PR:'Purchase Request',PO:'Purchase Order',GRPO:'GRPO'};
+ return Object.keys(labels).map(kind => {
+  const activities = documents.filter(document => document.Kind === kind);
+  if (!activities.length) return '';
+  return activities.map(document => {
+   const details = [
+    ['Posting date',showDate(parseDate(document.Date || ''))],
+    ...(kind === 'GRPO' ? [] : [['Due date',showDate(parseDate(document.Due || ''))]]),
+    ['Line',Number(document.Line)+1],
+    ['Line status',{O:'Open',C:'Closed'}[document.Status] || document.Status],
+    [kind === 'GRPO' ? 'Received qty' : 'Quantity',bomNumberValue(document.Qty)],
+    ...(kind === 'GRPO' ? [] : [['Open qty',bomNumberValue(document.Open)]]),
+    [kind === 'PR' ? 'Requester' : 'Vendor',document.Party || '—'],
+    ['Warehouse',document.Warehouse || '—'],
+    ...(document.BaseNumber ? [[kind === 'GRPO' ? 'Base purchase order' : 'Base document',document.BaseNumber]] : [])
+   ];
+   return '<div class="production-activity"><b>'+labels[kind]+' '+escape(document.Number)+'</b><dl>'+
+    details.map(([label,value]) => '<dt>'+label+'</dt><dd>'+escape(value)+'</dd>').join('')+'</dl></div>';
+  }).join('');
+ }).join('');
+}
+function renderBom() {
+ if (selectedTab in cumulativeTabs) renderCumulative();
+ if (!(selectedTab in bomTabs)) return;
+ const filter = $('bomSearch').value.trim().toLowerCase();
+ const method = selectedTab === 'productionTab' ? 'M' : 'B';
+ const selectedLines = new Set(matched.map(row => row.entry + '/' + row.lineNum));
+ const plan = bomState.status === 'ready' ? componentPlan(bomState.rows) : new Map();
+ visibleBom = bomState.status === 'ready' ? bomState.rows.filter(row =>
+  row[10] === method && selectedLines.has(row[0] + '/' + row[1]) &&
+  (!filter || [row[7],row[8],row[9]].some(value => value.toLowerCase().includes(filter)))) : [];
+ const lastPage = Math.max(0,Math.ceil(visibleBom.length/pageSize)-1);
+ bomPage = Math.min(bomPage,lastPage);
+ const start = bomPage*pageSize;
+ const pageRows = visibleBom.slice(start,start+pageSize);
+ const fallback = {
+  idle:loaded ? 'No sales order lines for this date range.' : 'Select a date range and load data from SAP.',
+  loading:'Loading BOM components and STORESWH stock from SAP.',
+  error:bomState.error,
+  ready:'No components match the current filters.'
+ };
+ $('bomRows').innerHTML = pageRows.map(row => {
+  const [,line,order,orderDate,salesItem,salesName,level,parent,component,name, ,,qty,base,factor,fixed,stock,uom] = row;
+  const number = bomNumberValue;
+  const detail = plan.get(row);
+  const item = detail?.orders.length ? '<details><summary>'+escape(component)+'</summary>'+
+   '<div class="sub">'+escape(name)+'</div>'+(method === 'M' ? productionActivity(detail.orders) : purchaseActivity(detail.orders))+'</details>' :
+   '<b>'+escape(component)+'</b><br><span class="sub">'+escape(name)+'</span>';
+  const requirement = detail ? number(detail.required)+'<br><span class="sub">SO qty '+number(detail.qty)+'</span>' : number(factor);
+  const status = detail ? '<td><span class="bom-state '+detail.style+'">'+detail.status+'</span>'+
+    (detail.total !== null ? '<br><span class="sub">Total SO item need '+number(detail.total)+'</span>' : '')+'</td>' : '';
+  return '<tr><td><b>'+escape(order)+'</b><br><span class="sub">Line '+escape(Number(line)+1)+'</span></td>'+
+   '<td>'+showDate(parseDate(orderDate))+'</td><td><b>'+escape(salesItem)+'</b><br><span class="sub">'+escape(salesName)+'</span></td>'+
+   '<td class="num">'+escape(level)+'</td><td>'+escape(parent)+'</td><td>'+item+'</td>'+
+   '<td class="num">'+number(qty)+'<br><span class="sub">Parent base '+number(base)+
+   (Number(fixed) ? ' · Fixed add '+number(fixed) : '')+'</span></td><td class="num">'+requirement+'</td>'+
+   '<td class="num">'+number(stock)+(uom ? '<br><span class="sub">'+escape(uom)+'</span>' : '')+'</td>'+
+   status+'</tr>';
+ }).join('') || '<tr><td class="empty" colspan="10">'+escape(fallback[bomState.status])+'</td></tr>';
+ const notes = [bomState.cycles && fmtNum.format(bomState.cycles)+' circular paths stopped',
+  bomState.unclassified && fmtNum.format(bomState.unclassified)+' components without Make/Buy across the loaded range'].filter(Boolean);
+ $('bomCount').textContent = bomState.status === 'ready' ?
+  fmtNum.format(visibleBom.length)+' component lines'+(notes.length ? ' · '+notes.join(' · ') : '') : '';
+ $('bomPageInfo').textContent = pageRows.length ? 'Showing '+fmtNum.format(start+1)+'–'+fmtNum.format(start+pageRows.length)+' of '+fmtNum.format(visibleBom.length) : '';
+ $('bomPrev').disabled = bomPage === 0;
+ $('bomNext').disabled = bomPage === lastPage;
+ $('bomExport').disabled = !visibleBom.length;
+ $('bomRetry').hidden = bomState.status !== 'error';
+}
+
+function readOpenDemand(snapshot) {
+ const demand = snapshot.openDemand;
+ if (!demand) return null;
+ const result = convert(demand.sales);
+ if (result.invalid || result.duplicates) throw new Error('SAP returned unexpected or duplicate open order lines.');
+ const needs = new Map();
+ for (const [entry,line,code,quantity] of demand.lines) {
+  const key = entry + '/' + line;
+  if (!needs.has(key)) needs.set(key,[]);
+  needs.get(key).push([code,quantity === null ? null : Number(quantity)]);
+ }
+ // Open production orders, PRs and POs per item, in inventory units, whatever the item's Make/Buy flag.
+ const supply = new Map();
+ for (const [code,documents] of Object.entries(demand.supply || {})) {
+  const totals = {'Production order':0,PR:0,PO:0};
+  for (const document of documents) totals[document[0]] += Number(document[3]);
+  supply.set(code,{production:round8(totals['Production order']),pr:round8(totals.PR),po:round8(totals.PO),
+   total:round8(totals['Production order']+totals.PR+totals.PO),documents});
+ }
+ return {rows:result.rows,needs,items:demand.items,supply,syncedAt:snapshot.syncedAt};
+}
+const round8 = value => Number(value.toFixed(8));
+const noSupply = {production:0,pr:0,po:0,total:0,documents:[]};
+function cumulativeItems(method) {
+ const keep = filterMatcher();
+ const items = new Map();
+ const lines = new Set();
+ let openLines = 0;
+ for (const row of openDemand.rows) {
+  if (!isPending(row) || !keep(row)) continue;
+  openLines++;
+  for (const [code,quantity] of openDemand.needs.get(row.entry + '/' + row.lineNum) || []) {
+   const [name,itemMethod,stock,uom] = openDemand.items[code];
+   if (itemMethod !== method) continue;
+   let item = items.get(code);
+   if (!item) items.set(code,item = {code,name,uom,stock:Number(stock) || 0,supply:openDemand.supply.get(code) || noSupply,
+    needed:0,missing:0,lines:0,orders:new Map()});
+   const need = quantity === null ? 0 : row.openQty*quantity;
+   if (quantity === null) item.missing++;
+   item.lines++;
+   item.needed += need;
+   item.orders.set(row.order,(item.orders.get(row.order) || 0)+need);
+   lines.add(row.entry + '/' + row.lineNum);
+  }
+ }
+ const list = [...items.values()].map(item => {
+  const needed = round8(item.needed);
+  const afterStock = needed-Math.max(0,item.stock);
+  return {...item,needed,required:Math.max(0,round8(afterStock)),net:Math.max(0,round8(afterStock-item.supply.total))};
+ });
+ list.sort((a,b) => b.net-a.net || b.required-a.required || b.needed-a.needed || a.code.localeCompare(b.code));
+ return {items:list,openLines,lines:lines.size};
+}
+const supplyLabels = {'Production order':'Production order',PR:'Purchase request',PO:'Purchase order'};
+const supplyStatus = {P:'Planned',R:'Released',O:'Open'};
+function supplyParts(supply) {
+ return [['Prod. orders',supply.production],['PRs',supply.pr],['POs',supply.po]]
+  .filter(([,quantity]) => quantity).map(([label,quantity]) => label+' '+bomNumberValue(quantity)).join(' · ');
+}
+function renderCumulative() {
+ if (!(selectedTab in cumulativeTabs)) return;
+ const method = cumulativeTabs[selectedTab];
+ const search = $('cumSearch').value.trim().toLowerCase();
+ const result = openDemand ? cumulativeItems(method) : {items:[],openLines:0,lines:0};
+ visibleCumulative = search ? result.items.filter(item =>
+  item.code.toLowerCase().includes(search) || (item.name || '').toLowerCase().includes(search)) : result.items;
+ const lastPage = Math.max(0,Math.ceil(visibleCumulative.length/pageSize)-1);
+ cumPage = Math.min(cumPage,lastPage);
+ const start = cumPage*pageSize;
+ const pageRows = visibleCumulative.slice(start,start+pageSize);
+ const number = bomNumberValue;
+ const plural = (count,word) => fmtNum.format(count)+' '+word+(count === 1 ? '' : 's');
+ const verb = method === 'M' ? 'produce' : 'purchase';
+ const fallback = !openDemand ? 'Waiting for the automatic SAP sync. Open sales orders are read with every sync.' :
+  !result.openLines ? 'No open sales order lines match the current filters.' :
+  !result.items.length ? 'The matching open sales order lines have no '+(method === 'M' ? 'Make' : 'Buy')+' components.' :
+  'No items match the search.';
+ const requiredCell = quantity => quantity > 0 ? '<b class="short">'+number(quantity)+'</b><br><span class="sub">To '+verb+'</span>' :
+  '0<br><span class="sub">Covered</span>';
+ $('cumRows').innerHTML = pageRows.map(item => {
+  const orders = [...item.orders].sort(([a],[b]) => b.localeCompare(a,undefined,{numeric:true}))
+   .map(([order,need]) => '<div>SO '+escape(order)+' · '+number(round8(need))+'</div>').join('');
+  const documents = item.supply.documents.map(([kind,docNumber,status,quantity,warehouse,due]) =>
+   '<div>'+supplyLabels[kind]+' '+escape(docNumber)+' · '+(supplyStatus[status] || escape(status))+' · '+number(quantity)+
+   ' · '+escape(warehouse || '—')+(due ? ' · due '+showDate(parseDate(due)) : '')+'</div>').join('');
+  return '<tr><td><details><summary>'+escape(item.code)+'</summary><div class="so-list"><b>Open sales orders</b>'+orders+
+   (documents ? '<b class="list-head">Open orders &amp; PRs</b>'+documents : '')+'</div></details></td>'+
+   '<td>'+escape(item.name)+'</td>'+
+   '<td class="num"><b>'+number(item.needed)+'</b><br><span class="sub">'+plural(item.orders.size,'SO')+' · '+plural(item.lines,'line')+
+   (item.missing ? ' · '+fmtNum.format(item.missing)+' without BOM qty' : '')+'</span></td>'+
+   '<td class="num">'+number(item.stock)+(item.uom ? '<br><span class="sub">'+escape(item.uom)+'</span>' : '')+'</td>'+
+   '<td class="num">'+number(item.supply.total)+(item.supply.total ? '<br><span class="sub">'+supplyParts(item.supply)+'</span>' : '')+'</td>'+
+   '<td class="num">'+requiredCell(item.required)+'</td><td class="num">'+requiredCell(item.net)+'</td></tr>';
+ }).join('') || '<tr><td class="empty" colspan="7">'+escape(fallback)+'</td></tr>';
+ const short = visibleCumulative.filter(item => item.required > 0).length;
+ const shortAfter = visibleCumulative.filter(item => item.net > 0).length;
+ $('cumCount').textContent = openDemand ? plural(visibleCumulative.length,'item')+' · '+fmtNum.format(short)+' to '+verb+
+  ' without open documents, '+fmtNum.format(shortAfter)+' after open orders & PRs · from '+plural(result.lines,'open SO line')+
+  ', all SO dates · As of '+syncTime.format(new Date(openDemand.syncedAt))+' IST' : '';
+ $('cumPageInfo').textContent = pageRows.length ? 'Showing '+fmtNum.format(start+1)+'–'+fmtNum.format(start+pageRows.length)+' of '+fmtNum.format(visibleCumulative.length) : '';
+ $('cumPrev').disabled = cumPage === 0;
+ $('cumNext').disabled = cumPage === lastPage;
+ $('cumExport').disabled = !visibleCumulative.length;
+}
+$('cumPrev').onclick = () => {cumPage--; renderCumulative();};
+$('cumNext').onclick = () => {cumPage++; renderCumulative();};
+$('cumSearch').oninput = () => {cumPage = 0; renderCumulative();};
+$('cumExport').onclick = () => {
+ const make = cumulativeTabs[selectedTab] === 'M';
+ const headers = ['Item Code','Description','Procurement Method','Inventory UoM','Open SO Required Qty',
+  'STORESWH Available Stock','Open Production Order Qty','Open PR Qty','Open PO Qty','Open Orders and PRs Qty',
+  'Required Qty Without Open Documents','Required Qty After Open Orders and PRs','Open SOs','Open SO Lines','Open SO Numbers',
+  'Open Production Orders','Open PR Numbers','Open PO Numbers'];
+ const numbers = (item,kind) => [...new Set(item.supply.documents.filter(document => document[0] === kind).map(document => document[1]))].join(', ');
+ const rows = visibleCumulative.map(item => [item.code,item.name,make ? 'Make' : 'Buy',item.uom,item.needed,item.stock,
+  item.supply.production,item.supply.pr,item.supply.po,item.supply.total,item.required,item.net,item.orders.size,item.lines,
+  [...item.orders.keys()].join(', '),numbers(item,'Production order'),numbers(item,'PR'),numbers(item,'PO')]);
+ saveCsv(headers,rows,(make ? 'Cumulative_Production_Items_' : 'Cumulative_Purchase_Items_')+today+'.csv');
+};
+
+tabIds.forEach((id,index) => {
+ $(id).onclick = () => activateTab(id);
+ $(id).addEventListener('keydown',event => {
+  const offsets = {ArrowLeft:-1,ArrowRight:1};
+  if (!(event.key in offsets) && !['Home','End'].includes(event.key)) return;
+  event.preventDefault();
+  const next = event.key === 'Home' ? tabIds[0] : event.key === 'End' ? tabIds.at(-1) :
+   tabIds[(index+offsets[event.key]+tabIds.length)%tabIds.length];
+  activateTab(next);
+  $(next).focus();
+ });
+});
+$('bomRetry').onclick = loadBom;
+$('bomPrev').onclick = () => {bomPage--; renderBom();};
+$('bomNext').onclick = () => {bomPage++; renderBom();};
+$('bomSearch').oninput = () => {bomPage = 0; renderBom();};
+$('bomExport').onclick = () => {
+ const prefix = selectedTab === 'productionTab' ? 'Production_Items_' : 'Purchase_Items_';
+ const isProduction = selectedTab === 'productionTab';
+ const plan = componentPlan(bomState.rows);
+ const headers = bomState.header.slice(0,18);
+ headers.push('SO Qty','Required for SO Line','Total SO Item Requirement','Availability');
+ headers.push(...(isProduction ? ['Production Order Numbers'] : ['PR Numbers','PO Numbers','GRPO Numbers']));
+ const rows = visibleBom.map(row => {
+  const values = row.slice(0,18);
+  values[3] = parseDate(values[3]);
+  values[10] = isProduction ? 'Make' : 'Buy';
+  const detail = plan.get(row);
+  values.push(detail.qty,detail.required,detail.total,detail.status);
+  const numbers = orders => [...new Set(orders)].join(', ');
+  if (isProduction) values.push(numbers(detail.orders.map(order => order.Order)));
+  else for (const kind of ['PR','PO','GRPO']) {
+   values.push(numbers(detail.orders.filter(order => order.Kind === kind).map(order => order.Number)));
+  }
+  return values;
+ });
+ saveCsv(headers,rows,prefix+today+'.csv');
+};
+
+options('age','All aging bands',bands.map(([label]) => label));
+$('from').value = today.slice(0,8) + '01';
+$('to').value = today;
+let automaticRange = true;
+let displayedRevision = '';
+let latestRevision = '';
+let syncRequest = null;
+const syncTime = new Intl.DateTimeFormat('en-GB', {
+ timeZone:'Asia/Kolkata', day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit', hourCycle:'h23'
+});
+
+function applySnapshot(snapshot) {
+ const nextBom = parseBom(snapshot.bom,snapshot.bomStats);
+ const preview = snapshot.source === 'preview';
+ const savedDay = today;
+ const savedDayNumber = todayDay;
+ today = preview ? snapshot.syncedAt.slice(0,10) : sapCalendarDate(Date.now());
+ todayDay = toDay(today);
+ let result, nextDemand;
+ try {
+  result = convert(snapshot.sales);
+  if (result.invalid || result.duplicates) throw new Error('SAP returned unexpected or duplicate order lines.');
+  nextDemand = readOpenDemand(snapshot);
+ } catch (error) {
+  today = savedDay;
+  todayDay = savedDayNumber;
+  throw error;
+ }
+ loadedDates = {from:snapshot.from,to:snapshot.to};
+ loadedRange = showDate(snapshot.from) + ' to ' + showDate(snapshot.to);
+ $('from').value = snapshot.from;
+ $('to').value = snapshot.to;
+ bomState = nextBom;
+ openDemand = nextDemand;
+ applyRanking(snapshot.customerRanking);
+ const description = preview ? 'Saved SAP snapshot · ' + loadedRange : 'REIPLTD_LIVE · ' + loadedRange;
+ initialise(result.rows,description + ' · ' + fmtNum.format(result.rows.length) + ' lines',true);
+ displayedRevision = snapshot.revision;
+}
+
+async function pollSync() {
+ if (syncRequest) return syncRequest;
+ syncRequest = (async () => {
+  try {
+   // While a manual range is shown, only ask for snapshots newer than the last one seen, instead of the full data every poll.
+   const since = automaticRange ? displayedRevision : latestRevision;
+   const response = await fetch('/api/snapshot?since=' + encodeURIComponent(since), {cache:'no-store'});
+   if (!response.ok) throw new Error('The local sync service is unavailable.');
+   const state = await response.json();
+   if (state.revision) latestRevision = state.revision;
+   if (automaticRange && state.snapshot) applySnapshot(state.snapshot);
+   else if (state.snapshot?.openDemand) {
+    openDemand = readOpenDemand(state.snapshot);
+    labelCustomers();
+    applyRanking(state.snapshot.customerRanking);
+    renderCumulative();
+   }
+   const last = state.lastSyncedAt ? ' · Last synced ' + syncTime.format(new Date(state.lastSyncedAt)) + ' IST' : '';
+   const historical = automaticRange ? '' : ' · Viewing a manually selected range';
+   const messages = {
+    demo:'Demo copy · fixed SAP snapshot, not live',
+    connection_required:'Auto sync paused · This local host needs a read-only HANA connection.',
+    starting:'Starting automatic SAP sync.',
+    refreshing:'Refreshing SAP data',
+    ready:'Auto sync every ' + Math.round(state.refreshSeconds/60) + ' minutes',
+    retrying:'SAP sync failed. Retrying automatically',
+   };
+   $('syncStatus').textContent = messages[state.status] + last + historical;
+   if (state.status === 'connection_required' && !loaded) notice('Waiting for a read-only SAP HANA connection on the local host.');
+  } catch (error) {
+   $('syncStatus').textContent = error.message + (loaded ? ' Showing the last loaded results.' : '');
+  }
+ })();
+ try {
+  await syncRequest;
+ } finally {
+  syncRequest = null;
+ }
+}
+
+$('autoRange').onclick = async () => {
+ automaticRange = true;
+ displayedRevision = '';
+ $('autoRange').hidden = true;
+ if (syncRequest) await syncRequest;
+ await pollSync();
+};
+$('reportDates').onsubmit = async event => {
+ event.preventDefault();
+ const from = $('from').value;
+ const to = $('to').value;
+ if (!from || !to || from > to) {
+  notice('Select a valid From and To date.','error');
+  return;
+ }
+ $('load').disabled = true;
+ const previousMode = automaticRange;
+ automaticRange = false;
+ const range = showDate(from) + ' to ' + showDate(to);
+ notice('Loading ' + range + ' from REIPLTD_LIVE.' + (loadedRange ? ' The previous results are still displayed.' : ''));
+ try {
+  const response = await fetch('/api/sales-orders', {
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   cache:'no-store',
+   body:JSON.stringify({from,to})
+  });
+  if (!response.ok) {
+   const failure = await response.json();
+   throw new Error(failure.error || 'SAP data could not be loaded.');
+  }
+  const csv = await response.text();
+  today = sapCalendarDate(new Date());
+  todayDay = toDay(today);
+  const result = convert(csv);
+  if (result.invalid || result.duplicates) throw new Error('SAP returned unexpected or duplicate order lines.');
+  loadedRange = range;
+  $('autoRange').hidden = false;
+  loadedDates = {from,to};
+  bomState = {status:'idle'};
+  const note = result.unknownDates ? ' · '+result.unknownDates+' open lines have no usable delivery date' : '';
+  initialise(result.rows,'REIPLTD_LIVE · '+range+' · '+fmtNum.format(result.rows.length)+' lines'+note);
+  if (selectedTab in bomTabs) loadBom();
+ } catch (error) {
+  automaticRange = previousMode;
+  notice(error.message+(loadedRange ? ' Still displaying the previous load for '+loadedRange+'.' : ''),'error');
+ } finally {
+  $('load').disabled = false;
+ }
+};
+// Sidebar: who is signed in (SAP user), with sign-in and sign-out.
+async function workspaceUser() {
+ const box = $('workspaceUser');
+ try {
+  const state = await (await fetch('/api/me',{cache:'no-store'})).json();
+  if (state.user) {
+   box.innerHTML = '<span>Signed in as <b>'+escape(state.name)+'</b></span><button type="button" id="signOut">Sign out</button>';
+   $('signOut').onclick = async () => {
+    await fetch('/api/logout',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:'{}'});
+    workspaceUser();
+   };
+  } else box.innerHTML = state.signIn ? '<a href="login.html?next=index.html">Sign in (demo)</a>' : '';
+ } catch {
+  box.textContent = '';
+ }
+}
+render();
+pollSync();
+workspaceUser();
+setInterval(pollSync,20_000);
+</script>
+</body>
+</html>

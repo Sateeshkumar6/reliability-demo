@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script src="demo.js"></script>
+<title>Sign in | Reliability Workspace</title>
+<style>
+:root{color-scheme:light;--ink:#142839;--muted:#526879;--line:#dce5eb;--red:#a02335}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;color:var(--ink);font:1rem/1.45 "Segoe UI",Arial,sans-serif;background:linear-gradient(160deg,#082d49 0%,#0a3e62 55%,#085080 100%)}
+main{width:min(420px,100%);background:#fff;border-radius:14px;padding:28px 28px 22px;box-shadow:0 18px 48px #061f3a55}
+.logo{display:block;width:180px;height:auto;margin-bottom:18px}
+h1{font-size:1.5rem;margin:0 0 6px;letter-spacing:-.02em}
+.lead{color:var(--muted);margin:0 0 18px;font-size:.92rem}
+form{display:grid;gap:14px}
+label{display:grid;gap:5px;font-size:.9rem;font-weight:600}
+input{font:inherit;border:1px solid #bdcbd6;border-radius:8px;padding:9px 11px;min-height:42px;color:var(--ink)}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #459eaf;outline-offset:2px}
+button,.button{font:inherit;cursor:pointer;border-radius:8px;min-height:42px;padding:8px 14px;font-weight:650}
+.button{display:inline-flex;align-items:center;text-decoration:none}
+.primary{background:#0b7468;color:#fff;border:1px solid #25867d}
+.primary:hover:enabled{background:#085e54}
+.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.55;cursor:default}
+.message{margin:0;padding:9px 12px;border-radius:8px;background:#fff4f3;color:var(--red);border:1px solid #efc8cb;font-size:.88rem}
+.signed{display:grid;gap:12px}
+.signed .actions{display:flex;gap:10px;flex-wrap:wrap}
+.foot{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+.back{color:#145e67;font-weight:650}
+</style>
+</head>
+<body>
+<main>
+<img class="logo" src="reliability-logo.webp" alt="Reliability" width="1975" height="340">
+<h1>Sign in</h1>
+<p class="lead">Demo sign-in: enter your name, no password needed. In the live dashboard, people sign in with their SAP Business One user and password, and their SAP name is saved with every note and follow-up date.</p>
+<form id="signIn" hidden>
+<label>Your name<input id="user" name="name" autocomplete="name" maxlength="50" required></label>
+<p class="message" id="message" role="alert" hidden></p>
+<button class="primary" id="submit" type="submit">Sign in</button>
+</form>
+<div class="signed" id="signed" hidden>
+<p>Signed in as <b id="name"></b>.</p>
+<div class="actions"><a class="button primary" id="continue" href="index.html">Continue</a><button class="secondary" id="signOut" type="button">Sign out</button></div>
+</div>
+<p class="message" id="unavailable" hidden>Sign-in is not available in this demo.</p>
+<p class="foot">This demo is not connected to SAP and asks for no password. <a class="back" id="back" href="index.html">Back to the workspace</a></p>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const requested = new URLSearchParams(location.search).get('next');
+const next = ['index.html','purchase-requests.html'].includes(requested) ? requested : 'index.html';
+$('continue').href = next;
+$('back').href = next;
+async function show() {
+ let state = {user:null,signIn:false};
+ try {
+  state = await (await fetch('/api/me',{cache:'no-store'})).json();
+ } catch {}
+ $('signed').hidden = !state.user;
+ $('signIn').hidden = !!state.user || !state.signIn;
+ $('unavailable').hidden = !!state.user || state.signIn;
+ if (state.user) $('name').textContent = state.name + ' (' + state.user + ')';
+ else if (state.signIn) $('user').focus();
+}
+$('signIn').onsubmit = async event => {
+ event.preventDefault();
+ const user = $('user').value.trim();
+ const password = '';
+ if (!user) return;
+ $('submit').disabled = true;
+ $('message').hidden = true;
+ try {
+  const response = await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({user,password})});
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || 'Sign-in failed.');
+  location.assign(next);
+ } catch (error) {
+  $('message').textContent = error.message;
+  $('message').hidden = false;
+  $('user').focus();
+ } finally {
+  $('submit').disabled = false;
+ }
+};
+$('signOut').onclick = async () => {
+ await fetch('/api/logout',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:'{}'});
+ await show();
+};
+show();
+</script>
+</body>
+</html>

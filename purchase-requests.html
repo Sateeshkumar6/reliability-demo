@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script src="demo.js"></script>
+<title>Purchase Request Tracking | Reliability Workspace</title>
+<style>
+:root{color-scheme:light;--ink:#142839;--muted:#526879;--navy:#102c3c;--line:#dce5eb;--teal:#08665d;--red:#a02335;--tint:#fff4f3;--paper:#f2f6f8;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.45 "Segoe UI",Arial,sans-serif}button,input,select{font:inherit}button,select{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #459eaf;outline-offset:2px}button:disabled{cursor:default;opacity:.5}
+.wrap{width:min(1500px,calc(100% - 64px));margin:auto}.top{background:var(--navy);color:white;border-bottom:4px solid #287d76;padding:32px 0 30px}.top .wrap,.heading,.actions,.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.source{font-size:.875rem;color:#b7d9de;font-weight:650;letter-spacing:.04em}h1{font-size:clamp(1.8rem,4vw,2.55rem);margin:4px 0 7px;letter-spacing:-.035em;line-height:1.1}.top p{color:#d4e3eb;margin:0}.btn{background:white;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 13px;font-size:.9rem;font-weight:650;min-height:40px}.btn:hover:enabled{background:#eaf3f5}.primary{background:#0b7468;color:white;border-color:#25867d}.primary:hover:enabled{background:#085e54}.top .secondary{background:transparent;color:white;border-color:#5b7686}.top .secondary:hover{background:#234555}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+main{padding:20px 0 34px}.notice{background:#e7f2f3;border:1px solid #cbdfe3;color:#284e58;border-radius:9px;padding:10px 14px;font-size:.875rem;margin:0 0 15px;overflow-wrap:anywhere}.notice.sample{background:#fff3d8;color:#74470d;border-color:#efd3a1}.notice.error{background:var(--tint);color:var(--red);border-color:#efc8cb}.panel,.metric{background:white;border:1px solid var(--line);border-radius:12px}.panel{padding:17px}.filters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px 13px;margin-bottom:16px}.filters .heading{grid-column:1/-1}h2{font-size:1.08rem;margin:0;letter-spacing:-.01em}.field{display:grid;gap:4px;align-content:start;min-width:0;font-size:.875rem;font-weight:600}.wide{grid-column:span 2}.field input,.field select{background:white;border:1px solid #bdcbd6;border-radius:7px;padding:7px 9px;min-width:0;width:100%;min-height:39px;color:var(--ink);font-weight:400}.field select{appearance:none;padding-right:26px;background:linear-gradient(45deg,transparent 50%,#4c6879 50%) right 13px center/5px 5px no-repeat,linear-gradient(135deg,#4c6879 50%,transparent 50%) right 8px center/5px 5px no-repeat}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:16px}.metric{padding:13px 16px;border-top:3px solid #75a1aa}.metric.alert{background:#fff9f8;border-top-color:#bd4350}.metric label{font-size:.9rem;color:var(--muted);font-weight:650}.metric strong{display:block;font-size:2rem;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.metric.alert strong{color:var(--red)}.metric small,.sub{color:var(--muted);font-size:.84rem}.boards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}.plot{margin:11px 0 0;display:grid;gap:6px}.barrow{display:grid;grid-template-columns:minmax(75px,28%) 1fr 32px;gap:9px;align-items:center;text-align:left;width:100%;border:1px solid transparent;background:white;color:var(--ink);padding:4px;border-radius:6px;font-size:.875rem}.barrow:hover:enabled,.barrow[aria-pressed=true]{background:#eef5f6;border-color:#c1d7d9}.barrow:disabled{opacity:1;color:var(--muted)}.track{height:9px;border-radius:5px;background:#edf2f5;overflow:hidden}.fill{display:block;height:100%;background:#b64753;border-radius:5px}.boards article+article .fill{background:#318378}.barrow strong{text-align:right}.empty{color:var(--muted);text-align:center;padding:26px 10px}
+.register .heading{margin-bottom:10px}.table-wrap{overflow:auto;max-height:575px;border:1px solid var(--line);border-radius:8px}table{width:100%;border-collapse:separate;border-spacing:0;font-size:.875rem}th,td{padding:10px 11px;text-align:left;border-bottom:1px solid #e4ebef}th{background:#eaf0f4;position:sticky;top:0;z-index:1;white-space:nowrap}td{vertical-align:top}td:first-child{border-left:3px solid transparent}td:nth-child(5),td:nth-child(6),td:nth-child(7){white-space:nowrap}tr:last-child td{border-bottom:0}tr.overdue td{background:var(--tint);border-bottom-color:#f1dbde}tr.overdue td:first-child{border-left-color:#c35460}.num{text-align:right;font-variant-numeric:tabular-nums}.tag{display:inline-block;padding:3px 8px;background:#eaf1f4;border-radius:5px;color:#395265;font-weight:650;white-space:nowrap}.overdue .tag{background:#f9dfe1;color:var(--red)}.due .tag{background:#ffefce;color:#75480d}.upcoming .tag{background:#e1f2eb;color:#185c4d}summary{cursor:pointer;font-weight:700;color:#145e67;white-space:nowrap}details dl{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;margin:9px 0 0;min-width:205px;font-size:.82rem}dt{color:var(--muted)}dd{margin:0}.pager{margin-top:11px}.foot{margin:12px 0 0;color:var(--muted);font-size:.84rem}
+@media(max-width:950px){.wrap{width:calc(100% - 36px)}.filters{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:640px){.wrap{width:calc(100% - 24px)}.top{padding:23px 0}.filters,.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.boards{grid-template-columns:1fr}.panel{padding:12px}}
+
+.filters .field{align-content:end}
+.multi{position:relative}
+.multi-button{display:block;width:100%;min-height:39px;text-align:left;border:1px solid #bdcbd6;border-radius:7px;padding:7px 26px 7px 9px;color:var(--ink);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:linear-gradient(45deg,transparent 50%,#4c6879 50%) right 13px center/5px 5px no-repeat,linear-gradient(135deg,#4c6879 50%,transparent 50%) right 8px center/5px 5px no-repeat,white}
+.multi-button[aria-expanded=true]{border-color:#459eaf}
+.multi-button.chosen{border-color:#287d76;background-color:#eef7f5;font-weight:650}
+.multi-panel{position:absolute;z-index:20;top:100%;left:0;margin-top:4px;width:max(100%,340px);max-width:calc(100vw - 40px);background:white;border:1px solid #bdcbd6;border-radius:8px;box-shadow:0 12px 30px rgba(16,44,60,.18);padding:8px}
+.multi-actions{display:flex;justify-content:space-between;gap:8px;margin:5px 0}
+.multi-actions button{border:0;background:none;color:var(--teal);font-weight:650;padding:4px 2px;font-size:.84rem}
+.multi-list{max-height:270px;overflow:auto;display:grid;gap:1px}
+.multi-list label{display:flex;gap:8px;align-items:flex-start;padding:5px 6px;border-radius:5px;font-weight:400;font-size:.875rem;cursor:pointer}
+.multi-list label:hover{background:#eef5f6}
+.field .multi-list input{width:auto;min-height:0;padding:0;margin:3px 0 0;flex:none}
+.multi-empty{color:var(--muted);padding:6px;margin:0;font-size:.84rem}
+.workspace-layout{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.workspace-sidebar{
+ --reliability-blue:#085080;
+ --reliability-cyan:#60b8e8;
+ --reliability-green:#40b860;
+ position:sticky;top:0;align-self:start;min-height:100vh;padding:24px 16px;
+ color:#fff;background:linear-gradient(160deg,#082d49 0%,#0a3e62 55%,var(--reliability-blue) 100%);
+ border-right:1px solid #0b476c;
+}
+.workspace-brand{display:grid;gap:14px;margin-bottom:18px;padding-bottom:19px;border-bottom:1px solid #ffffff29}
+.workspace-logo{
+ padding:13px 10px 12px;background:#fff;border:1px solid #d5e9f4;border-radius:10px;
+ box-shadow:0 3px 12px #061f3a35;
+}
+.workspace-logo img{display:block;width:100%;height:auto}
+.workspace-name{padding-inline:4px;font-size:1.12rem;font-weight:750;letter-spacing:-.018em;line-height:1.25}
+.workspace-report{
+ display:block;padding:11px 12px;color:#fff;text-decoration:none;background:#ffffff12;
+ border:1px solid #ffffff2d;border-inline-start:4px solid var(--reliability-green);
+ border-radius:8px;font-size:.93rem;font-weight:650;line-height:1.3;
+}
+.workspace-nav{display:grid;gap:8px}
+.workspace-report:not([aria-current]){background:transparent;border-inline-start-color:#ffffff40;font-weight:600;color:#dcebf3}
+.workspace-report:hover{background:#ffffff24;border-top-color:#ffffff55;border-right-color:#ffffff55;border-bottom-color:#ffffff55}
+.workspace-report:focus-visible{outline:2px solid var(--reliability-cyan);outline-offset:3px}
+.workspace-user{display:grid;gap:7px;margin-top:18px;padding:13px 4px 0;border-top:1px solid #ffffff29;font-size:.84rem;color:#cfe2ec}
+.workspace-user b{color:#fff}
+.workspace-user a,.workspace-user button{justify-self:start;color:#fff;background:#ffffff14;border:1px solid #ffffff40;border-radius:6px;padding:5px 10px;font:inherit;font-weight:650;text-decoration:none;cursor:pointer}
+.workspace-user a:hover,.workspace-user button:hover{background:#ffffff26}
+.workspace-content{min-width:0}
+.workspace-content .wrap{width:min(100% - 32px,1460px)}
+.workspace-content .top{background:#fff;color:#17333e;border-bottom:1px solid #dce7ea;padding:22px 0 18px}
+.workspace-content .top p{color:#516871}
+.workspace-content .source{color:#416871}
+@media(max-width:760px){
+ .workspace-layout{grid-template-columns:minmax(0,1fr)}
+ .workspace-sidebar{position:static;min-height:auto;padding:12px 16px;border-right:0;border-bottom:1px solid #0b476c}
+ .workspace-brand{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;margin-bottom:10px;padding-bottom:0;border:0}
+ .workspace-logo{width:min(158px,100%);padding:8px;border-radius:7px}
+ .workspace-name{padding-inline:0;font-size:1rem}
+ .workspace-nav{display:flex;flex-wrap:wrap}
+ .workspace-user{display:flex;flex-wrap:wrap;align-items:center;margin-top:10px;padding-top:9px}
+ .workspace-report{display:inline-block;padding:7px 10px}
+ .workspace-content .top{padding:15px 0}
+}
+#statusChart .fill{background:#3f7f9a}
+.boards article+article #responsibleChart .fill{background:#b64753}
+.metrics{grid-template-columns:repeat(5,minmax(0,1fr))}
+.pr-table th{white-space:normal;vertical-align:bottom}
+.pr-table td:nth-child(n){white-space:normal}
+.pr-table td:nth-child(1){white-space:nowrap}
+.pr-table td:nth-child(2){min-width:170px;overflow-wrap:anywhere}
+.pr-table td:nth-child(3){min-width:120px}
+.pr-table td:nth-child(6){min-width:125px}
+.pr-table td:nth-child(7){min-width:150px}
+.expander{border:0;background:none;padding:0;color:#145e67;font-weight:700;white-space:nowrap}
+.expander::before{content:"\25B8";display:inline-block;width:1.1em;transition:transform .15s}
+.expander[aria-expanded=true]::before{transform:rotate(90deg)}
+.pr-table tr.open-row td{border-bottom-color:transparent}
+.pr-table tr.drill-row>td{white-space:normal;background:#f5f9fa;padding:14px 16px 18px;border-bottom:2px solid #c3d6db}
+.drill{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,340px);gap:18px 24px;align-items:start;position:sticky;left:16px;max-width:calc(var(--visible-width,100vw) - 32px)}
+.drill h3{font-size:.92rem;margin:0 0 8px;letter-spacing:-.01em}
+.drill section+section{margin-top:16px}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:7px 18px;margin:0;font-size:.82rem}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;overflow-wrap:anywhere}
+details.po{background:white;border:1px solid var(--line);border-radius:8px;margin-top:8px}
+details.po>summary{list-style:none;display:flex;flex-wrap:wrap;gap:3px 14px;align-items:baseline;padding:9px 12px;font-weight:400;white-space:normal;color:var(--ink)}
+details.po>summary::-webkit-details-marker{display:none}
+details.po>summary::before{content:"\25B8";color:#145e67;font-weight:700;transition:transform .15s}
+details.po[open]>summary::before{transform:rotate(90deg)}
+details.po[open]>summary{border-bottom:1px solid var(--line)}
+.po-body{padding:8px 12px 10px;display:grid;gap:8px}
+.mini{width:100%;font-size:.82rem}
+.mini th,.mini td{padding:6px 8px}
+.mini th{position:static;background:#f1f5f7}
+.mini tr.return td{color:var(--red)}
+.state{display:inline-block;padding:0 6px;border-radius:4px;font-size:.75rem;font-weight:650;background:#eef1f3;color:#526879}
+.state.open{background:#e1f0f3;color:#1d5a66}
+.nw{white-space:nowrap}
+.activity-log{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px;max-height:340px;overflow:auto}
+.activity-log li{background:white;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.84rem}
+.act-head{color:var(--muted);font-size:.78rem}
+.act-head b{color:var(--ink)}
+.act-note{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:3px}
+.note-form{display:grid;gap:9px;font-size:.84rem}
+.note-form label{display:grid;gap:4px;font-weight:600}
+.note-form textarea,.note-form input{font:inherit;font-weight:400;border:1px solid #bdcbd6;border-radius:7px;padding:7px 9px;width:100%;color:var(--ink);background:white}
+.note-form textarea{min-height:80px;resize:vertical}
+.note-form .actions{justify-content:flex-start}
+.note-msg{margin:0;font-size:.82rem;color:#185c4d}
+.note-msg.error{color:var(--red)}
+.follow{font-weight:650}
+.follow.overdue{color:var(--red)}
+.follow.today{color:#75480d}
+@media(max-width:950px){.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.drill{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="workspace-layout">
+<aside class="workspace-sidebar">
+<div class="workspace-brand">
+<div class="workspace-logo"><img src="reliability-logo.webp" alt="Reliability" width="1975" height="340"></div>
+<div class="workspace-name">Reliability Workspace</div>
+</div>
+<nav class="workspace-nav" aria-label="Workspace reports">
+<a class="workspace-report" href="index.html">Sales Deliverables Tracking</a>
+<a class="workspace-report" href="purchase-requests.html" aria-current="page">Purchase Request Tracking</a>
+</nav>
+<div class="workspace-user" id="workspaceUser" aria-live="polite"></div>
+</aside>
+<div class="workspace-content">
+<header class="top"><div class="wrap">
+<div><div class="source">SAP Business One</div><h1>Purchase Request Tracking</h1><p>Follow every purchase request line through its purchase orders and goods receipts (GRPO), and keep its follow-up notes.</p></div>
+</div></header>
+<main class="wrap">
+<p class="notice" id="notice" role="status">Waiting for automatic SAP sync.</p>
+<p class="sub" id="syncStatus" role="status">Checking the local sync service…</p>
+<form class="panel filters" id="reportDates" aria-labelledby="reportTitle">
+<div class="heading"><h2 id="reportTitle">PR posting date range</h2></div>
+<label class="field">From<input type="date" id="from" required></label>
+<label class="field">To<input type="date" id="to" required></label>
+<div class="actions"><button class="btn primary" id="load" type="submit">Load date range</button><button class="btn" id="autoRange" type="button" hidden>Return to auto sync</button></div>
+</form>
+<section class="panel filters" aria-labelledby="filtersTitle">
+<div class="heading"><h2 id="filtersTitle">Filters</h2><button class="btn" id="reset">Clear filters</button></div>
+<label class="field">Tracking status<select id="status"></select></label>
+<label class="field">Due status<select id="due"><option value="">All lines</option><option>Overdue</option><option>Due in 7 days</option><option>Due later</option><option>No due date</option></select></label>
+<label class="field">Follow-up<select id="follow"><option value="">All lines</option><option value="overdue">Follow-up overdue</option><option value="today">Follow-up due today</option><option value="upcoming">Follow-up later</option><option value="none">Notes, no follow-up date</option><option value="nonotes">No notes yet</option></select></label>
+<label class="field">Responsible person<select id="responsible"></select></label>
+<label class="field">PR Req User<select id="creator"></select></label>
+<label class="field">Department<select id="department"></select></label>
+<label class="field">Item group<select id="group"></select></label>
+<label class="field">Material type<select id="material"></select></label>
+<div class="field multi" id="vendor"><span id="vendorLabel">Vendor</span><button type="button" class="multi-button" aria-haspopup="true" aria-expanded="false" aria-controls="vendorPanel" aria-labelledby="vendorLabel vendorValue"><span id="vendorValue"></span></button><div class="multi-panel" id="vendorPanel" role="group" aria-labelledby="vendorLabel" hidden><input type="search" class="multi-search" placeholder="Find vendor code or name" aria-label="Find vendor code or name"><div class="multi-actions"><button type="button" data-action="all">Select shown</button><button type="button" data-action="clear">Clear</button></div><div class="multi-list"></div></div></div>
+<div class="field multi" id="customer"><span id="customerLabel">Customer (from SO)</span><button type="button" class="multi-button" aria-haspopup="true" aria-expanded="false" aria-controls="customerPanel" aria-labelledby="customerLabel customerValue"><span id="customerValue"></span></button><div class="multi-panel" id="customerPanel" role="group" aria-labelledby="customerLabel" hidden><input type="search" class="multi-search" placeholder="Find customer code or name" aria-label="Find customer code or name"><div class="multi-actions"><button type="button" data-action="all">Select shown</button><button type="button" data-action="clear">Clear</button></div><div class="multi-list"></div></div></div>
+<label class="field">PR period<select id="period"><option value="">Range + earlier pending</option><option value="range">Date range only</option><option value="earlier">Earlier pending only</option></select></label>
+<label class="field">Search<input type="search" id="search" placeholder="PR, PO, GRPO, item, note…"></label>
+</section>
+<section class="metrics" aria-label="Purchase request summary">
+<div class="metric"><label>Awaiting PO</label><strong id="awaitingPo">—</strong><small id="awaitingPoNote">PR lines still to be ordered</small></div>
+<div class="metric"><label>Awaiting GRPO</label><strong id="awaitingGrpo">—</strong><small id="awaitingGrpoNote">Ordered, not fully received</small></div>
+<div class="metric alert"><label>Overdue lines</label><strong id="overdueLines">—</strong><small id="overdueLinesNote">Past the required date or PO due date</small></div>
+<div class="metric alert"><label>Follow-ups due</label><strong id="followUps">—</strong><small id="followUpsNote">Follow-up date today or earlier</small></div>
+<div class="metric"><label>Fully received</label><strong id="receivedLines">—</strong><small id="receivedLinesNote">Full PO quantity received</small></div>
+</section>
+<section class="boards" aria-label="Purchase request breakdown">
+<article class="panel"><h2>PR lines by tracking status</h2><div class="sub">Select a status to filter the lines; select it again to clear</div><div class="plot" id="statusChart"></div></article>
+<article class="panel"><h2>Overdue lines by responsible person</h2><div class="sub">Pending lines past their due date · select a name to filter</div><div class="plot" id="responsibleChart"></div></article>
+</section>
+<section class="panel register" aria-labelledby="registerTitle">
+<div class="heading"><div><h2 id="registerTitle">Purchase request lines</h2><div class="sub" id="rowCount" aria-live="polite"></div></div><div class="actions"><label class="sr" for="sort">Sort lines</label><select class="btn" id="sort"><option value="priority">Most overdue first</option><option value="follow">Next follow-up first</option><option value="newest">Newest PR first</option><option value="oldest">Oldest PR first</option><option value="due">Earliest due date</option></select><button class="btn" id="export">Export filtered CSV</button></div></div>
+<div class="table-wrap"><table class="pr-table"><thead><tr><th scope="col">PR / line · dates</th><th scope="col">Item</th><th scope="col">Responsible / PR Req User</th><th scope="col" class="num">Requested</th><th scope="col" class="num">Ordered / received</th><th scope="col">Status</th><th scope="col">Next follow-up</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="pager"><span class="sub" id="pageInfo"></span><div class="actions"><button class="btn" id="prev">Previous</button><button class="btn" id="next">Next</button></div></div>
+<p class="foot">One row per purchase request line. Open a PR line to see its details, its purchase orders and its activity notes; open a purchase order to see its GRPOs and goods returns. Purchase orders are the PO lines copied from the PR line (directly, or through a purchase quotation); GRPOs are the goods receipts copied from those PO lines, and goods returns against them are subtracted from Received. Cancelled documents are left out. Requested, Ordered and Received are in the item's inventory unit (UOM); a PR, PO or GRPO entered in another unit shows both. Status: <b>Awaiting PO</b> = PR line open with no PO · <b>PO partly raised</b> = PR line still open after a PO · <b>Awaiting GRPO</b> = PO open, nothing received · <b>Partly received</b> = PO open, some received · <b>Received</b> = POs closed with the full ordered quantity received · <b>PO closed short</b> = POs closed with less received · <b>Closed without PO</b> = PR line closed in SAP with no PO. Overdue = awaiting PO past the PR line's required date, or awaiting GRPO past the earliest open PO line's delivery date, as of today (IST). Next follow-up = the date set in the latest note on the line. Notes are saved in the dashboard's own database with the signed-in SAP user's name, never in SAP. Auto sync every 15 minutes loads PRs posted since 1 April (this financial year) plus the still-pending lines of earlier PRs; a date range you load also adds the still-pending lines of PRs before its From date.</p>
+</section>
+</main>
+</div>
+</div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const dayMs = 86400000;
+const sapDateFormat = new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Kolkata', year:'numeric', month:'2-digit', day:'2-digit'});
+function sapCalendarDate(value) {
+ const parts = Object.fromEntries(sapDateFormat.formatToParts(value).map(({type,value}) => [type,value]));
+ return [parts.year,parts.month,parts.day].join('-');
+}
+const toDay = value => Date.parse(value + 'T00:00:00Z') / dayMs;
+let today = sapCalendarDate(new Date());
+let todayDay = toDay(today);
+const fmtDate = new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'});
+const fmtStamp = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const fmtNum = new Intl.NumberFormat('en-IN',{maximumFractionDigits:3});
+const showDate = value => value ? fmtDate.format(new Date(toDay(value)*dayMs)) : '—';
+const showStamp = value => fmtStamp.format(new Date(value)) + ' IST';
+const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[character]);
+const number = value => value === '' || value == null ? null : Number(value);
+const sum = values => values.reduce((total,value) => total + (value ?? 0),0);
+const earliest = values => values.filter(Boolean).sort()[0] || '';
+const plural = (count, word) => fmtNum.format(count)+' '+word+(count === 1 ? '' : 's');
+const statuses = ['Awaiting PO','PO partly raised','Awaiting GRPO','Partly received','Received','PO closed short','Closed without PO','Cancelled'];
+const ordering = new Set(['Awaiting PO','PO partly raised']);
+const receiving = new Set(['Awaiting GRPO','Partly received']);
+const dimensions = {responsible:'All responsible persons',creator:'All PR Req Users',department:'All departments',group:'All item groups',material:'All material types'};
+const multiNames = {vendor:'vendors',customer:'customers'};
+const multiLabels = {vendor:'All vendors',customer:'All customers'};
+const followLabels = {overdue:'Follow-up overdue',today:'Follow-up due today',upcoming:'Follow-up later',none:'Notes, no follow-up date',nonotes:'No notes yet'};
+const controls = ['status','due','follow',...Object.keys(dimensions),'period','search','sort'];
+const pageSize = 25;
+// The columns of the shared PR tracking query, in its order. "Status" is filled with the tracking status.
+const queryColumns = ['Responsible Person','Status','P.R NO','PR Line Num','Posting Date','ApprovedDate','CreatedDate','PR Req User','U_SONO','SO Date',
+ 'ItemCode','Dscription','PR SAP Line Status','GroupName','Foreign Name','Material Type','UOM','Quantity'];
+const extraColumns = ['Required Date','Created On','Requester','Department','Customer Code','Customer name','PR Type','PR Cancelled','Model','Size','U_Size',
+ 'Drawing No','PR Unit','Items per Unit','OpenQty','InvQty','OpenInvQty','Stores Stock','LastPurPrice'];
+const lineColumns = [...queryColumns.filter(name => name !== 'Status'),...extraColumns,'DocEntry','LineNum'];
+const documentColumns = ['PREntry','PRLine','Kind','DocEntry','LineNum','Number','Line','Date','Due','Quantity','Unit','StockQty','OpenStockQty','Status',
+ 'VendorCode','Vendor','Warehouse','Price','Currency','BaseEntry','BaseLine'];
+let data = [], matched = [], page = 0, loaded = false;
+let loadedRange = null;
+// Activity notes per PR line ("DocEntry/LineNum"), oldest first; the signed-in SAP user.
+const activity = new Map();
+const seenNotes = new Set();
+let activityAfter = 0;
+let me = null, signInAvailable = false;
+// What the user has open or is typing survives re-rendering.
+const expanded = new Set(), openDocuments = new Set(), drafts = new Map();
+let pendingRender = false;
+
+function delimited(text, separator) {
+ const result = [];
+ let row = [], value = '', quoted = false;
+ for (let i = 0; i < text.length; i++) {
+  const character = text[i];
+  if (quoted) {
+   if (character === '"' && text[i+1] === '"') { value += '"'; i++; }
+   else if (character === '"') quoted = false;
+   else value += character;
+  } else if (character === '"' && !value) quoted = true;
+  else if (character === separator) { row.push(value); value = ''; }
+  else if (character === '\r' || character === '\n') {
+   row.push(value);
+   if (row.some(cell => cell.trim())) result.push(row);
+   row = []; value = '';
+   if (character === '\r' && text[i+1] === '\n') i++;
+  } else value += character;
+ }
+ if (quoted) throw new Error('The export has an unclosed quoted field.');
+ row.push(value);
+ if (row.some(cell => cell.trim())) result.push(row);
+ return result;
+}
+function records(text, required, name) {
+ const [header,...rows] = delimited(text.replace(/^﻿/,''),',');
+ const missing = required.filter(column => !header?.includes(column));
+ if (missing.length) throw new Error('SAP returned '+name+' without: '+missing.join(', ')+'.');
+ return rows.map(row => Object.fromEntries(header.map((column,index) => [column,row[index] ?? ''])));
+}
+
+function build(linesText, documentsText, from) {
+ const lines = records(linesText,lineColumns,'PR lines');
+ const documents = records(documentsText,documentColumns,'PR documents');
+ const byKey = new Map();
+ const rows = lines.map(raw => {
+  const service = raw['PR Type'] === 'Service';
+  const row = {
+   raw, key:raw.DocEntry+'/'+raw.LineNum, service,
+   pr:raw['P.R NO'], prLine:raw['PR Line Num'], posting:raw['Posting Date'], required:raw['Required Date'],
+   responsible:raw['Responsible Person'] || 'Unassigned', creator:raw['PR Req User'] || 'Unassigned',
+   department:raw.Department || 'Unassigned', group:raw.GroupName || (service ? 'Service' : 'Unassigned'),
+   material:raw['Material Type'] || 'Unassigned', sapLine:raw['PR SAP Line Status'], cancelled:raw['PR Cancelled'] === 'Yes',
+   item:raw.ItemCode, description:raw.Dscription, uom:raw.UOM,
+   requested:service ? number(raw.Quantity) : number(raw.InvQty),
+   customer:raw['Customer Code'] ? raw['Customer Code']+' · '+raw['Customer name'] : raw.U_SONO ? 'SO '+raw.U_SONO+' (not found in SAP)' : 'No sales order',
+   earlier:raw['Posting Date'] < from, pos:[],
+  };
+  if (byKey.has(row.key)) throw new Error('SAP returned the same PR line twice.');
+  byKey.set(row.key,row);
+  return row;
+ });
+ // Purchase order lines first, then the GRPOs against them, then goods returns against those GRPOs.
+ const parents = new Map();
+ let unlinked = 0;
+ for (const kind of ['PO','GRPO','Return']) {
+  for (const raw of documents) {
+   if (raw.Kind !== kind) continue;
+   const row = byKey.get(raw.PREntry+'/'+raw.PRLine);
+   const document = {
+    kind, id:raw.DocEntry+'/'+raw.LineNum, number:raw.Number, line:raw.Line, date:raw.Date, due:raw.Due, quantity:number(raw.Quantity), unit:raw.Unit,
+    stock:number(raw.StockQty), openStock:number(raw.OpenStockQty), open:raw.Status === 'O',
+    vendorCode:raw.VendorCode, vendorName:raw.Vendor, vendor:[raw.VendorCode,raw.Vendor].filter(Boolean).join(' · '),
+    warehouse:raw.Warehouse, price:number(raw.Price), currency:raw.Currency, children:[],
+   };
+   const parent = kind === 'PO' ? row : parents.get(row?.key+'|'+(kind === 'GRPO' ? 'PO' : 'GRPO')+'|'+raw.BaseEntry+'/'+raw.BaseLine);
+   if (!row || !parent) { unlinked++; continue; }
+   (kind === 'PO' ? row.pos : parent.children).push(document);
+   parents.set(row.key+'|'+kind+'|'+raw.DocEntry+'/'+raw.LineNum,document);
+  }
+ }
+ if (unlinked) throw new Error('SAP returned '+unlinked+' purchase documents that do not match a PR line.');
+ rows.forEach(track);
+ return rows;
+}
+
+// Where the PR line stands: ordering, receiving or done. Quantities are compared in inventory units.
+function track(row) {
+ const receipts = row.pos.flatMap(po => po.children);
+ const returns = receipts.flatMap(receipt => receipt.children);
+ row.receipts = receipts;
+ row.returns = returns;
+ row.ordered = sum(row.pos.map(po => po.stock));
+ row.received = sum(receipts.map(receipt => receipt.stock)) - sum(returns.map(item => item.stock));
+ row.vendors = [...new Set(row.pos.map(po => po.vendor).filter(Boolean))];
+ let status;
+ if (row.cancelled) status = 'Cancelled';
+ else if (!row.pos.length) status = row.sapLine === 'Open' ? 'Awaiting PO' : 'Closed without PO';
+ else if (row.sapLine === 'Open') status = 'PO partly raised';
+ else if (row.pos.some(po => po.open)) status = receipts.length ? 'Partly received' : 'Awaiting GRPO';
+ else status = receipts.length && (row.service || row.received >= row.ordered - 0.0005) ? 'Received' : 'PO closed short';
+ row.status = status;
+ row.pending = ordering.has(status) || receiving.has(status);
+ row.due = ordering.has(status) ? row.required : receiving.has(status) ? earliest(row.pos.filter(po => po.open).map(po => po.due)) : '';
+ row.days = row.due ? todayDay - toDay(row.due) : null;
+ row.dueState = !row.pending ? '' : !row.due ? 'No due date' : row.days > 0 ? 'Overdue' : row.days >= -7 ? 'Due in 7 days' : 'Due later';
+ row.firstPo = earliest(row.pos.map(po => po.date));
+ row.firstGrpo = earliest(receipts.map(receipt => receipt.date));
+ row.search = [row.pr,row.item,row.description,row.raw['Foreign Name'],row.raw['Drawing No'],row.raw.U_SONO,row.customer,row.creator,row.raw.Requester,
+  ...row.pos.flatMap(po => ['PO '+po.number,po.number,po.vendor]),...receipts.map(receipt => receipt.number),...returns.map(item => item.number)].join(' ').toLowerCase();
+}
+
+// Activity: the latest note on a line sets its next follow-up date.
+const lineActivity = row => activity.get(row.key) || [];
+const nextFollowUp = row => lineActivity(row).at(-1)?.followUp || '';
+function followState(row) {
+ const log = lineActivity(row);
+ if (!log.length) return 'nonotes';
+ const next = log.at(-1).followUp;
+ return !next ? 'none' : next < today ? 'overdue' : next === today ? 'today' : 'upcoming';
+}
+const notesText = row => lineActivity(row).map(item => item.note+' '+item.userName).join(' ').toLowerCase();
+function addActivity(entries) {
+ let added = 0;
+ for (const [id,prEntry,prLine,prNumber,lineNumber,note,followUp,createdAt,userCode,userName] of entries) {
+  activityAfter = Math.max(activityAfter,id);
+  if (seenNotes.has(id)) continue;
+  seenNotes.add(id);
+  const key = prEntry+'/'+prLine;
+  if (!activity.has(key)) activity.set(key,[]);
+  activity.get(key).push({id,prNumber,lineNumber,note,followUp:followUp || '',createdAt,userCode,userName});
+  activity.get(key).sort((a,b) => a.id-b.id);
+  added++;
+ }
+ return added;
+}
+
+function options(id, first, values) {
+ $(id).replaceChildren(new Option(first,''),...values.map(value => new Option(value,value)));
+}
+function notice(message, style = '') {
+ $('notice').textContent = message;
+ $('notice').className = 'notice ' + style;
+}
+// Free-text SAP fields are typed inconsistently ("Carbon", "CARBON", "316 S/S "): one filter entry per spelling
+// that differs only by case or spacing, labelled with its most common form. Details and exports keep SAP's text.
+function mergeSpellings(rows, field) {
+ const counts = new Map();
+ for (const row of rows) {
+  const label = row[field].trim().replace(/\s+/g,' ');
+  const key = label.toLowerCase();
+  if (!counts.has(key)) counts.set(key,new Map());
+  counts.get(key).set(label,(counts.get(key).get(label) || 0) + 1);
+ }
+ const labels = new Map([...counts].map(([key,spellings]) => [key,[...spellings].sort(([a,x],[b,y]) => y-x || a.localeCompare(b))[0][0]]));
+ for (const row of rows) row[field] = labels.get(row[field].trim().replace(/\s+/g,' ').toLowerCase());
+}
+function apply(linesText, documentsText, from, to, source, keepPage = false) {
+ today = sapCalendarDate(new Date());
+ todayDay = toDay(today);
+ const rows = build(linesText,documentsText,from);
+ data = rows;
+ loaded = true;
+ loadedRange = {from,to};
+ $('from').value = from;
+ $('to').value = to;
+ const sorted = values => [...new Set(values)].sort((a,b) => a.localeCompare(b));
+ for (const [id,label] of Object.entries(dimensions)) {
+  const selected = $(id).value;
+  mergeSpellings(rows,id);
+  const values = sorted(rows.map(row => row[id]));
+  options(id,label,values);
+  if (values.includes(selected)) $(id).value = selected;
+ }
+ const selectedStatus = $('status').value;
+ options('status','All statuses',statuses);
+ $('status').value = selectedStatus;
+ multiFilters.vendor.setOptions(sorted(rows.flatMap(row => row.vendors)),true);
+ multiFilters.customer.setOptions(sorted(rows.map(row => row.customer)),true);
+ const earlier = rows.filter(row => row.earlier).length;
+ notice(source+' · PRs posted '+showDate(from)+' to '+showDate(to)+' · '+fmtNum.format(rows.length-earlier)+' lines'+
+  (earlier ? ' + '+fmtNum.format(earlier)+' still-pending lines of earlier PRs' : '')+' · Overdue as of '+showDate(today)+' IST.');
+ safeRender(keepPage);
+}
+function reset() {
+ for (const id of controls) $(id).value = id === 'sort' ? 'priority' : '';
+ for (const filter of Object.values(multiFilters)) filter.clear();
+ render();
+}
+// skip: one filter to leave out, so a chart keeps showing every choice of its own filter.
+function filterMatcher(skip = '') {
+ const values = Object.fromEntries(controls.map(id => [id,id === skip ? '' : $(id).value]));
+ const text = values.search.trim().toLowerCase();
+ const vendors = multiFilters.vendor.chosen;
+ const customers = multiFilters.customer.chosen;
+ return row => (!text || row.search.includes(text) || notesText(row).includes(text)) &&
+  (!values.status || row.status === values.status) &&
+  (!values.due || row.dueState === values.due) &&
+  (!values.follow || followState(row) === values.follow) &&
+  Object.keys(dimensions).every(key => !values[key] || row[key] === values[key]) &&
+  (!vendors.size || row.vendors.some(vendor => vendors.has(vendor))) &&
+  (!customers.size || customers.has(row.customer)) &&
+  (!values.period || (values.period === 'earlier') === row.earlier);
+}
+function barChart(id, entries, isPressed, scale, empty) {
+ if (!entries.length) {
+  $(id).innerHTML = '<p class="empty">' + (loaded ? empty : 'Waiting for SAP data.') + '</p>';
+  return;
+ }
+ const maximum = Math.max(1,...entries.map(([,count]) => count));
+ $(id).innerHTML = entries.map(([label,count]) => '<button class="barrow" type="button" data-value="' + escape(label) +
+  '" aria-pressed="' + isPressed(label) + '"' + (count ? '' : ' disabled') + '><span>' + escape(label) +
+  '</span><span class="track" aria-hidden="true"><span class="fill" style="width:' + (count/maximum*100) +
+  '%"></span></span><strong>' + fmtNum.format(count) + '</strong><span class="sr"> ' + scale + '</span></button>').join('');
+}
+const prCount = rows => new Set(rows.map(row => row.pr)).size;
+// While someone is typing a note, re-rendering waits until they leave the form, so nothing they type is lost.
+function safeRender(keepPage = false) {
+ if (document.activeElement?.closest?.('.note-form')) {
+  pendingRender = true;
+  return;
+ }
+ render(keepPage);
+}
+function render(keepPage = false) {
+ pendingRender = false;
+ if (!keepPage) page = 0;
+ matched = data.filter(filterMatcher());
+ const metrics = [['awaitingPo',matched.filter(row => ordering.has(row.status)),'still to be ordered'],
+  ['awaitingGrpo',matched.filter(row => receiving.has(row.status)),'ordered, not fully received'],
+  ['overdueLines',matched.filter(row => row.dueState === 'Overdue'),'past the due date'],
+  ['followUps',matched.filter(row => ['overdue','today'].includes(followState(row))),'with a follow-up due'],
+  ['receivedLines',matched.filter(row => row.status === 'Received'),'fully received']];
+ for (const [id,rows,text] of metrics) {
+  $(id).textContent = loaded ? fmtNum.format(rows.length) : '—';
+  if (loaded) $(id+'Note').textContent = 'Lines '+text+' · '+plural(prCount(rows),'PR');
+ }
+ const forStatus = data.filter(filterMatcher('status'));
+ const statusCounts = statuses.map(status => [status,forStatus.filter(row => row.status === status).length]).filter(([status,count]) => count || $('status').value === status);
+ barChart('statusChart',loaded ? statusCounts : [],label => $('status').value === label,'lines','No PR lines in this view.');
+ const people = new Map();
+ for (const row of data.filter(filterMatcher('responsible'))) if (row.dueState === 'Overdue') people.set(row.responsible,(people.get(row.responsible) || 0) + 1);
+ const peopleCounts = [...people].sort(([a,x],[b,y]) => y-x || a.localeCompare(b)).slice(0,8);
+ barChart('responsibleChart',peopleCounts,label => $('responsible').value === label,'overdue lines','No overdue lines in this view.');
+ const sort = $('sort').value;
+ const newest = (a,b) => b.posting.localeCompare(a.posting) || Number(b.pr)-Number(a.pr) || Number(a.prLine)-Number(b.prLine);
+ const byDue = (a,b) => (a.due || '9999').localeCompare(b.due || '9999');
+ const urgency = ['Overdue','Due in 7 days','Due later','No due date',''];
+ matched.sort((a,b) => {
+  if (sort === 'newest') return newest(a,b);
+  if (sort === 'oldest') return -newest(a,b);
+  if (sort === 'due') return byDue(a,b) || newest(a,b);
+  if (sort === 'follow') return (nextFollowUp(a) || '9999').localeCompare(nextFollowUp(b) || '9999') || newest(a,b);
+  return urgency.indexOf(a.dueState)-urgency.indexOf(b.dueState) || (b.days ?? -Infinity)-(a.days ?? -Infinity) || newest(a,b);
+ });
+ page = Math.min(page,Math.max(0,Math.ceil(matched.length/pageSize)-1));
+ $('rowCount').textContent = loaded ? fmtNum.format(matched.length)+' of '+fmtNum.format(data.length)+' PR lines' : 'Awaiting SAP data';
+ $('export').disabled = !matched.length;
+ renderPage();
+}
+const quantity = (value, unit) => value === null ? '—' : fmtNum.format(value) + (unit ? ' ' + unit : '');
+// A document's quantity in its own unit, and in the inventory unit when that differs.
+function documentQuantity(document, row, sign = '') {
+ if (row.service) return document.quantity ? sign+quantity(document.quantity,document.unit) : 'Service';
+ const own = sign+quantity(document.quantity,document.unit || row.uom);
+ return document.stock !== null && document.quantity !== null && Math.abs(document.stock-document.quantity) > 0.0005
+  ? own+' = '+sign+quantity(document.stock,row.uom) : own;
+}
+// Parts joined by " · " that may wrap between them, never inside one ("125 Nos" stays together).
+const parts = (...texts) => texts.filter(Boolean).map(text => '<span class="nw">'+text+'</span>').join(' · ');
+const daysBetween = (from, to) => from && to ? toDay(to)-toDay(from) : '';
+
+function factsHtml(row) {
+ const raw = row.raw;
+ return '<dl class="facts">'+[['Posting date',showDate(row.posting)],['Required date',showDate(row.required)],['Approved date',showDate(raw.ApprovedDate)],
+  ['Created on',showDate(raw['Created On'])],['Last updated (CreatedDate)',showDate(raw.CreatedDate)],['PR Req User',raw['PR Req User']],['Requester',raw.Requester],
+  ['Department',raw.Department],['Responsible person',raw['Responsible Person']],['PR type',raw['PR Type']],['SAP line status',raw['PR SAP Line Status']],
+  ['PR cancelled',raw['PR Cancelled']],['Sales order',raw.U_SONO ? raw.U_SONO+(raw['SO Date'] ? ' · '+showDate(raw['SO Date']) : ' · not found in SAP') : ''],
+  ['Customer',raw['Customer Code'] ? row.customer : ''],['Item group',raw.GroupName],['Foreign name',raw['Foreign Name']],['Material type',raw['Material Type']],
+  ['Model',raw.Model],['Size',raw.Size],['Line size',raw.U_Size],['Drawing no',raw['Drawing No']],
+  ['PR quantity',quantity(number(raw.Quantity),raw['PR Unit'] || (row.service ? '' : row.uom))],['PR open qty',quantity(number(raw.OpenQty),raw['PR Unit'])],
+  ['Stock qty',row.service ? '' : quantity(number(raw.InvQty),row.uom)],['Stores stock (STORESWH)',row.service ? '' : quantity(number(raw['Stores Stock']),row.uom)],
+  ['Last purchase price',raw.LastPurPrice],['Days PR to first PO',daysBetween(row.posting,row.firstPo)],['Days PO to first GRPO',daysBetween(row.firstPo,row.firstGrpo)],
+  ['DocEntry / LineNum',raw.DocEntry+' / '+raw.LineNum]]
+  .map(([label,value]) => '<div><dt>'+escape(label)+'</dt><dd>'+escape(value === '' || value == null ? '—' : value)+'</dd></div>').join('')+'</dl>';
+}
+function purchaseOrdersHtml(row) {
+ if (!row.pos.length) return '<p class="sub">No purchase order has been raised from this PR line yet.</p>';
+ return row.pos.map(po => {
+  const id = row.key+'|'+po.id;
+  const returns = po.children.flatMap(receipt => receipt.children);
+  const received = sum(po.children.map(receipt => receipt.stock))-sum(returns.map(item => item.stock));
+  const summary = '<span>'+parts('<b>PO '+escape(po.number)+'</b> <span class="sub">line '+escape(po.line)+'</span>',showDate(po.date),
+   '<span class="state'+(po.open ? ' open' : '')+'">'+(po.open ? 'Open' : 'Closed')+'</span>')+'</span><span>'+escape(po.vendorName || po.vendorCode || 'No vendor')+
+   '</span><span>'+parts(escape(documentQuantity(po,row)),po.due ? 'due '+showDate(po.due) : '',
+   po.open && !row.service && po.openStock > 0 ? '<b>'+escape(quantity(po.openStock,row.uom))+' open</b>' : '',
+   po.children.length && !row.service ? escape(quantity(received,row.uom))+' received' : '',plural(po.children.length,'GRPO'))+'</span>';
+  const receipts = po.children.flatMap(receipt => ['<tr><td>GRPO '+escape(receipt.number)+'</td><td>'+escape(receipt.line)+'</td><td>'+showDate(receipt.date)+
+   '</td><td class="num">'+escape(documentQuantity(receipt,row))+'</td><td>'+escape(receipt.warehouse || '—')+'</td></tr>',
+   ...receipt.children.map(item => '<tr class="return"><td>Goods return '+escape(item.number)+'</td><td>'+escape(item.line)+'</td><td>'+showDate(item.date)+
+    '</td><td class="num">'+escape(documentQuantity(item,row,'−'))+'</td><td>'+escape(item.warehouse || '—')+'</td></tr>')]).join('');
+  const price = po.price !== null ? '<p class="sub">'+parts('Price '+escape(fmtNum.format(po.price)+' '+(po.currency || '')),'Warehouse '+escape(po.warehouse || '—'),'Vendor code '+escape(po.vendorCode || '—'))+'</p>' : '';
+  const body = po.children.length ? '<table class="mini"><thead><tr><th scope="col">Goods receipt</th><th scope="col">Line</th><th scope="col">Date</th><th scope="col" class="num">Quantity</th><th scope="col">Warehouse</th></tr></thead><tbody>'+receipts+'</tbody></table>'
+   : '<p class="sub">No GRPO against this PO line yet.</p>';
+  return '<details class="po" data-id="'+escape(id)+'"'+(openDocuments.has(id) ? ' open' : '')+'><summary>'+summary+'</summary><div class="po-body">'+price+body+'</div></details>';
+ }).join('');
+}
+function activityHtml(row) {
+ const log = lineActivity(row);
+ const list = log.length ? '<ol class="activity-log">'+[...log].reverse().map(item => '<li><div class="act-head"><b>'+escape(item.userName)+'</b> · '+
+  escape(showStamp(item.createdAt))+' · '+(item.followUp ? 'next follow-up <b>'+showDate(item.followUp)+'</b>' : 'no follow-up date')+'</div><div class="act-note">'+
+  escape(item.note)+'</div></li>').join('')+'</ol>' : '<p class="sub">No notes yet.</p>';
+ let form;
+ if (me) form = '<form class="note-form" data-key="'+escape(row.key)+'"><label>Discussion note<textarea name="note" maxlength="2000" required placeholder="What was discussed, with whom, and what was agreed"></textarea></label>'+
+  '<label>Next follow-up date<input type="date" name="followUp" min="'+today+'"></label><div class="actions"><button class="btn primary" type="submit">Save note</button><span class="sub">Saved as '+
+  escape(me.name)+'</span></div><p class="note-msg" role="status"></p></form>';
+ else if (signInAvailable) form = '<p class="sub"><a href="login.html?next=purchase-requests.html">Sign in</a> to try adding notes and follow-up dates.</p>';
+ else form = '<p class="sub">Sign-in is not set up on this server, so notes cannot be added.</p>';
+ return '<h3>Activity'+(log.length ? ' · '+plural(log.length,'note') : '')+'</h3>'+list+form;
+}
+function followCell(row) {
+ const log = lineActivity(row);
+ if (!log.length) return '<span class="sub">No notes</span>';
+ const last = log.at(-1);
+ const state = followState(row);
+ const date = last.followUp ? '<span class="follow '+state+'">'+showDate(last.followUp)+(state === 'overdue' ? ' · overdue' : state === 'today' ? ' · today' : '')+'</span>'
+  : '<span class="sub">No follow-up date</span>';
+ return date+'<br><span class="sub">'+plural(log.length,'note')+' · last by '+escape(last.userName)+'</span>';
+}
+function renderPage() {
+ const start = page*pageSize;
+ const visible = matched.slice(start,start+pageSize);
+ $('rows').innerHTML = visible.map(row => {
+  const raw = row.raw;
+  const open = expanded.has(row.key);
+  const drillId = 'drill-'+raw.DocEntry+'-'+raw.LineNum;
+  const style = (row.dueState === 'Overdue' ? 'overdue' : row.dueState === 'Due in 7 days' ? 'due' : row.status === 'Received' ? 'upcoming' : '')+(open ? ' open-row' : '');
+  const statusNote = row.dueState === 'Overdue' ? '<br><b>'+plural(row.days,'day')+' overdue</b>' :
+   row.pending && row.due ? '<br><span class="sub">due '+showDate(row.due)+'</span>' : '';
+  const documents = row.pos.length ? plural(row.pos.length,'PO')+' · '+plural(row.receipts.length,'GRPO') : 'No PO';
+  const ordered = row.pos.length && !row.service ? escape(quantity(row.ordered,row.uom))+'<br><span class="sub">'+
+   (row.receipts.length ? escape(quantity(row.received,row.uom))+' received' : 'None received')+'</span><br><span class="sub">'+documents+'</span>'
+   : '<span class="sub">'+documents+'</span>';
+  const main = '<tr class="'+style+'"><td><button type="button" class="expander" aria-expanded="'+open+'" aria-controls="'+drillId+'" data-key="'+escape(row.key)+'">'+
+   escape(row.pr)+' / '+escape(row.prLine)+'</button><br><span class="sub">PR '+showDate(row.posting)+'<br>Required '+showDate(row.required)+
+   (row.earlier ? '<br>Earlier PR, still pending' : '')+'</span></td><td><b>'+escape(row.item || 'Service')+'</b><br><span class="sub">'+escape(row.description || '—')+
+   '</span><br><span class="sub">'+escape([raw.GroupName,raw['Material Type']].filter(Boolean).join(' · '))+'</span></td><td>'+escape(row.responsible)+
+   '<br><span class="sub">'+escape(row.creator)+(raw.Department ? ' · '+escape(raw.Department) : '')+'</span></td><td class="num">'+
+   escape(row.service ? quantity(row.requested,'') : quantity(row.requested,row.uom))+'</td><td class="num">'+ordered+'</td><td><span class="tag">'+
+   escape(row.status)+'</span>'+statusNote+'</td><td>'+followCell(row)+'</td></tr>';
+  const drill = open ? '<tr class="drill-row" id="'+drillId+'"><td colspan="7"><div class="drill"><div><section><h3>PR '+escape(row.pr)+' · line '+escape(row.prLine)+
+   ' · '+escape(row.item || 'Service')+'</h3>'+factsHtml(row)+'</section><section><h3>Purchase orders'+(row.pos.length ? ' · '+row.pos.length : '')+'</h3>'+
+   purchaseOrdersHtml(row)+'</section></div><section class="activity">'+activityHtml(row)+'</section></div></td></tr>' : '';
+  return main+drill;
+ }).join('') || '<tr><td class="empty" colspan="7">'+(loaded ? 'No PR lines match the current filters.' : 'Waiting for SAP data.')+'</td></tr>';
+ for (const form of document.querySelectorAll('#rows .note-form')) {
+  const draft = drafts.get(form.dataset.key);
+  if (draft) { form.elements.note.value = draft.note; form.elements.followUp.value = draft.followUp; }
+ }
+ $('pageInfo').textContent = matched.length ? 'Showing '+fmtNum.format(start+1)+'–'+fmtNum.format(start+visible.length)+' of '+fmtNum.format(matched.length) : '';
+ $('prev').disabled = page === 0;
+ $('next').disabled = start+pageSize >= matched.length;
+}
+
+function csvCell(value) {
+ let safe = String(value ?? '');
+ if (/^[\t\r\n]|^\s*[=+@-]/.test(safe) && !/^[+-]?\d+(?:\.\d+)?$/.test(safe)) safe = "'" + safe;
+ return '"' + safe.replace(/"/g,'""') + '"';
+}
+function saveCsv(headers, records, filename) {
+ const blob = new Blob(['\uFEFF',...[headers,...records].map(record => record.map(csvCell).join(',')+'\r\n')],{type:'text/csv;charset=utf-8'});
+ const url = URL.createObjectURL(blob);
+ const anchor = document.createElement('a');
+ anchor.href = url;
+ anchor.download = filename;
+ anchor.click();
+ setTimeout(() => URL.revokeObjectURL(url),1000);
+}
+function download() {
+ const list = (row, kind, field) => (kind === 'PO' ? row.pos : kind === 'GRPO' ? row.receipts : row.returns).map(field).join('; ');
+ const headers = [...queryColumns,...extraColumns,'Requested (stock units)','PO Numbers','PO Dates','PO Due Dates','Vendors','Ordered (stock units)',
+  'Open on PO (stock units)','GRPO Numbers','GRPO Dates','Goods Return Numbers','Received net of returns (stock units)','Due Date','Due Status',
+  'Days Overdue','Earlier PR Still Pending','Days PR to First PO','Days PO to First GRPO','Next Follow-up','Follow-up Status','Notes',
+  'Last Note','Last Note By','Last Note On','All Notes','DocEntry','LineNum'];
+ const rows = matched.map(row => {
+  const log = lineActivity(row);
+  const last = log.at(-1);
+  return [...queryColumns.map(name => name === 'Status' ? row.status : row.raw[name]),...extraColumns.map(name => row.raw[name]),
+   row.service ? '' : row.requested,list(row,'PO',po => po.number+'/'+po.line),list(row,'PO',po => po.date),list(row,'PO',po => po.due),
+   row.vendors.join('; '),row.pos.length && !row.service ? row.ordered : '',row.service ? '' : sum(row.pos.filter(po => po.open).map(po => po.openStock)),
+   list(row,'GRPO',receipt => receipt.number+'/'+receipt.line),list(row,'GRPO',receipt => receipt.date),list(row,'Return',item => item.number+'/'+item.line),
+   row.receipts.length && !row.service ? row.received : '',row.due,row.dueState,row.dueState === 'Overdue' ? row.days : '',row.earlier ? 'Yes' : 'No',
+   daysBetween(row.posting,row.firstPo),daysBetween(row.firstPo,row.firstGrpo),nextFollowUp(row),followLabels[followState(row)],log.length,
+   last?.note ?? '',last?.userName ?? '',last ? showStamp(last.createdAt) : '',
+   log.map(item => showStamp(item.createdAt)+' '+item.userName+(item.followUp ? ' (next '+item.followUp+')' : '')+': '+item.note).join(' || '),
+   row.raw.DocEntry,row.raw.LineNum];
+ });
+ saveCsv(headers,rows,'SAP_Purchase_Requests_'+today+'.csv');
+}
+
+class MultiFilter {
+ constructor(id, allLabel, plural) {
+  this.root = $(id);
+  this.allLabel = allLabel;
+  this.plural = plural;
+  this.button = this.root.querySelector('.multi-button');
+  this.value = $(id + 'Value');
+  this.panel = this.root.querySelector('.multi-panel');
+  this.search = this.root.querySelector('.multi-search');
+  this.list = this.root.querySelector('.multi-list');
+  this.values = [];
+  this.chosen = new Set();
+  this.onchange = () => {};
+  this.button.onclick = () => this.open(this.panel.hidden);
+  this.search.oninput = () => this.draw();
+  this.list.onchange = event => {
+   const box = event.target;
+   if (box.checked) this.chosen.add(box.value);
+   else this.chosen.delete(box.value);
+   this.changed();
+  };
+  this.root.querySelector('[data-action=all]').onclick = () => {
+   for (const value of this.shown()) this.chosen.add(value);
+   this.draw();
+   this.changed();
+  };
+  this.root.querySelector('[data-action=clear]').onclick = () => {
+   this.chosen.clear();
+   this.draw();
+   this.changed();
+  };
+  this.root.addEventListener('keydown',event => {
+   if (event.key !== 'Escape' || this.panel.hidden) return;
+   this.open(false);
+   this.button.focus();
+  });
+  document.addEventListener('click',event => {
+   if (!this.panel.hidden && !this.root.contains(event.target)) this.open(false);
+  });
+  this.label();
+ }
+ open(show) {
+  this.panel.hidden = !show;
+  this.button.setAttribute('aria-expanded',String(show));
+  if (!show) return;
+  this.search.value = '';
+  this.draw();
+  this.search.focus();
+ }
+ shown() {
+  const text = this.search.value.trim().toLowerCase();
+  return text ? this.values.filter(value => value.toLowerCase().includes(text)) : this.values;
+ }
+ draw() {
+  this.list.innerHTML = this.shown().map(value => '<label><input type="checkbox" value="'+escape(value)+'"'+
+   (this.chosen.has(value) ? ' checked' : '')+'><span>'+escape(value)+'</span></label>').join('') ||
+   '<p class="multi-empty">No matches.</p>';
+ }
+ label() {
+  const count = this.chosen.size;
+  this.value.textContent = !count ? this.allLabel : count === 1 ? [...this.chosen][0] : fmtNum.format(count)+' '+this.plural;
+  this.button.title = [...this.chosen].join('\n');
+  this.button.classList.toggle('chosen',count > 0);
+ }
+ changed() {
+  this.label();
+  this.onchange();
+ }
+ setOptions(values, preserve) {
+  this.values = values;
+  this.chosen = new Set(preserve ? [...this.chosen].filter(value => values.includes(value)) : []);
+  this.label();
+  if (!this.panel.hidden) this.draw();
+ }
+ clear() {
+  this.chosen.clear();
+  this.label();
+  if (!this.panel.hidden) this.draw();
+ }
+ isOnly(value) {
+  return this.chosen.size === 1 && this.chosen.has(value);
+ }
+ only(value) {
+  this.chosen = new Set([value]);
+  this.label();
+ }
+}
+const multiFilters = Object.fromEntries(Object.entries(multiNames).map(([id,word]) => [id,new MultiFilter(id,multiLabels[id],word)]));
+for (const filter of Object.values(multiFilters)) filter.onchange = render;
+
+for (const id of controls) $(id).addEventListener(id === 'search' ? 'input' : 'change',() => render());
+$('reset').onclick = reset;
+$('export').onclick = download;
+$('prev').onclick = () => { page--; renderPage(); };
+$('next').onclick = () => { page++; renderPage(); };
+$('statusChart').onclick = event => {
+ const bar = event.target.closest('.barrow');
+ if (!bar) return;
+ $('status').value = $('status').value === bar.dataset.value ? '' : bar.dataset.value;
+ render();
+};
+$('responsibleChart').onclick = event => {
+ const bar = event.target.closest('.barrow');
+ if (!bar) return;
+ $('responsible').value = $('responsible').value === bar.dataset.value ? '' : bar.dataset.value;
+ render();
+};
+// Drill-down: open a PR line for its details, POs and notes; open a PO for its GRPOs.
+$('rows').addEventListener('click',event => {
+ const button = event.target.closest('.expander');
+ if (!button) return;
+ const key = button.dataset.key;
+ if (expanded.has(key)) expanded.delete(key);
+ else expanded.add(key);
+ renderPage();
+ document.querySelector('.expander[data-key="'+CSS.escape(key)+'"]')?.focus();
+});
+$('rows').addEventListener('toggle',event => {
+ const details = event.target;
+ if (!details.matches?.('details.po')) return;
+ if (details.open) openDocuments.add(details.dataset.id);
+ else openDocuments.delete(details.dataset.id);
+},true);
+$('rows').addEventListener('input',event => {
+ const form = event.target.closest('.note-form');
+ if (form) drafts.set(form.dataset.key,{note:form.elements.note.value,followUp:form.elements.followUp.value});
+});
+$('rows').addEventListener('focusout',() => {
+ setTimeout(() => { if (pendingRender && !document.activeElement?.closest?.('.note-form')) render(true); },0);
+});
+$('rows').addEventListener('submit',async event => {
+ const form = event.target.closest('.note-form');
+ if (!form) return;
+ event.preventDefault();
+ const key = form.dataset.key;
+ const [prEntry,prLine] = key.split('/').map(Number);
+ const note = form.elements.note.value.trim();
+ const followUp = form.elements.followUp.value;
+ const message = form.querySelector('.note-msg');
+ const button = form.querySelector('button[type=submit]');
+ const fail = text => { message.textContent = text; message.className = 'note-msg error'; button.disabled = false; };
+ if (!note) return fail('Write a note first.');
+ if (followUp && followUp < today) return fail('Pick today or a later follow-up date.');
+ button.disabled = true;
+ message.className = 'note-msg';
+ message.textContent = 'Saving…';
+ try {
+  const response = await fetch('/api/pr-activity',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({prEntry,prLine,note,followUp})});
+  const result = await response.json();
+  if (response.status === 401) await loadMe(false);
+  if (!response.ok) throw new Error(result.error || 'The note could not be saved.');
+  addActivity([result.entry]);
+  drafts.delete(key);
+  button.blur();
+  render(true);
+  const saved = document.querySelector('.note-form[data-key="'+CSS.escape(key)+'"] .note-msg');
+  if (saved) saved.textContent = 'Note saved.';
+ } catch (error) {
+  fail(error.message);
+ }
+});
+
+async function loadActivity() {
+ try {
+  const response = await fetch('/api/pr-activity?after='+activityAfter,{cache:'no-store'});
+  if (!response.ok) return;
+  if (addActivity((await response.json()).entries)) safeRender(true);
+ } catch {}
+}
+async function loadMe(redraw = true) {
+ try {
+  const state = await (await fetch('/api/me',{cache:'no-store'})).json();
+  me = state.user ? {user:state.user,name:state.name} : null;
+  signInAvailable = state.signIn;
+ } catch {
+  me = null;
+ }
+ const box = $('workspaceUser');
+ if (me) {
+  box.innerHTML = '<span>Signed in as <b>'+escape(me.name)+'</b></span><button type="button" id="signOut">Sign out</button>';
+  $('signOut').onclick = async () => {
+   await fetch('/api/logout',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:'{}'});
+   loadMe();
+  };
+ } else box.innerHTML = signInAvailable ? '<a href="login.html?next=purchase-requests.html">Sign in (demo)</a>' : '';
+ if (redraw) safeRender(true);
+}
+
+let automaticRange = true;
+let displayedRevision = '';
+let syncRequest = null;
+const syncTime = new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Kolkata', day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit', hourCycle:'h23'});
+async function pollSync() {
+ if (syncRequest) return syncRequest;
+ syncRequest = (async () => {
+  try {
+   const response = await fetch('/api/pr-snapshot?since=' + encodeURIComponent(displayedRevision), {cache:'no-store'});
+   if (!response.ok) throw new Error('The local sync service is unavailable.');
+   const state = await response.json();
+   if (automaticRange && state.snapshot) {
+    try {
+     apply(state.snapshot.lines,state.snapshot.documents,state.snapshot.from,state.snapshot.to,'REIPLTD_LIVE',loaded);
+     displayedRevision = state.snapshot.revision;
+    } catch (error) {
+     notice(error.message+(loaded ? ' Still displaying the previous sync.' : ''),'error');
+    }
+   }
+   const last = state.lastSyncedAt ? ' · Last synced ' + syncTime.format(new Date(state.lastSyncedAt)) + ' IST' : '';
+   const messages = {
+    demo:'Demo copy · fixed SAP snapshot, not live',
+    connection_required:'Auto sync paused · This local host needs a read-only HANA connection.',
+    starting:'Starting automatic SAP sync.',
+    refreshing:'Refreshing SAP data',
+    ready:'Auto sync every ' + Math.round(state.refreshSeconds/60) + ' minutes',
+    retrying:'SAP sync failed. Retrying automatically',
+   };
+   $('syncStatus').textContent = messages[state.status] + last + (automaticRange ? '' : ' · Viewing a manually selected range');
+   if (state.status === 'connection_required' && !loaded) notice('Waiting for a read-only SAP HANA connection on the local host.');
+  } catch (error) {
+   $('syncStatus').textContent = error.message + (loaded ? ' Showing the last loaded results.' : '');
+  }
+ })();
+ try {
+  await syncRequest;
+ } finally {
+  syncRequest = null;
+ }
+}
+$('autoRange').onclick = async () => {
+ automaticRange = true;
+ displayedRevision = '';
+ $('autoRange').hidden = true;
+ if (syncRequest) await syncRequest;
+ await pollSync();
+};
+$('reportDates').onsubmit = async event => {
+ event.preventDefault();
+ const from = $('from').value;
+ const to = $('to').value;
+ if (!from || !to || from > to) {
+  notice('Select a valid From and To date.','error');
+  return;
+ }
+ $('load').disabled = true;
+ const previousMode = automaticRange;
+ automaticRange = false;
+ const range = showDate(from) + ' to ' + showDate(to);
+ notice('Loading PRs posted ' + range + ' from REIPLTD_LIVE.' + (loaded ? ' The previous results are still displayed.' : ''));
+ try {
+  const response = await fetch('/api/purchase-requests', {
+   method:'POST', headers:{'Content-Type':'application/json'}, cache:'no-store', body:JSON.stringify({from,to})
+  });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || 'SAP data could not be loaded.');
+  apply(result.lines,result.documents,result.from,result.to,'REIPLTD_LIVE');
+  $('autoRange').hidden = false;
+ } catch (error) {
+  automaticRange = previousMode;
+  const previous = loadedRange ? ' Still displaying PRs posted '+showDate(loadedRange.from)+' to '+showDate(loadedRange.to)+'.' : '';
+  notice(error.message + previous,'error');
+  if (automaticRange) { $('from').value = loadedRange?.from ?? ''; $('to').value = loadedRange?.to ?? ''; }
+ } finally {
+  $('load').disabled = false;
+ }
+};
+// An opened PR line stays within the visible part of the table on narrow screens, where the table scrolls sideways.
+const tableWrap = document.querySelector('.table-wrap');
+new ResizeObserver(() => tableWrap.style.setProperty('--visible-width',tableWrap.clientWidth+'px')).observe(tableWrap);
+render();
+loadMe();
+loadActivity();
+pollSync();
+setInterval(pollSync,20_000);
+setInterval(loadActivity,20_000);
+</script>
+</body>
+</html>
